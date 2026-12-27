@@ -45,7 +45,7 @@ erDiagram
   }
 ```
 
-The other three are small: `samples` keeps the words of our own sample film, `dailySalt` helps count visitors without storing addresses, and `erasures` lists AssemblyAI copies still waiting to be deleted.
+The other three are small: `samples` keeps the words of our own sample film, tied to that file's SHA-256 so a new film is never checked against old words, `dailySalt` helps count visitors without storing addresses, and `erasures` lists AssemblyAI copies still waiting to be deleted.
 
 A result lives inside its own revision rather than in a separate table, so a verdict and its evidence are always written together.
 
@@ -204,5 +204,5 @@ Scorpio never shows a verdict it didn't compute.
 | `convex/lib/match/` | The matching rules |
 | `tests/`, `e2e/` | Automated tests, and tests in Chrome |
 | `scripts/labelled/` | Builds, runs and scores the labelled test |
-| `scripts/sample/` | Draws the sample film and the share picture |
+| `scripts/sample/` | Draws the test film in `fixtures/` and the share picture |
 | `evidence/` | Results as they were recorded |

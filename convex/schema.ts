@@ -80,7 +80,11 @@ export default defineSchema({
     .index("by_review_request", ["reviewId", "requestId"]),
 
   /** The words of our own sample video, kept so the sample still works when the daily limit is reached. */
-  samples: defineTable({ words: v.array(word), durationMs: v.number(), model: v.string() }),
+  samples: defineTable({
+    /** Which film the words belong to. Missing on words saved before the film was replaced. */
+    sha256: v.optional(v.string()),
+    words: v.array(word), durationMs: v.number(), model: v.string(),
+  }).index("by_sha256", ["sha256"]),
 
   /** Mixed into visitor addresses before they are counted. Replaced every day. */
   dailySalt: defineTable({ salt: v.string(), until: v.number() }),

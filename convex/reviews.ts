@@ -4,7 +4,7 @@ import type { Doc } from "./_generated/dataModel";
 import { mutation, query } from "./_generated/server";
 import { hashSecret, openReview, SECRET } from "./lib/access";
 import { MAX_FILENAME, MAX_VIDEO_BYTES, REVIEW_TTL_MS } from "./lib/limits";
-import { SAMPLE_SHA256, savedSample } from "./lib/sample";
+import { SAMPLE_FILE, SAMPLE_SHA256, savedSample } from "./lib/sample";
 import { parseSrt } from "./lib/srt";
 import { mayCheck, mayCreateReview, mayTranscribe, mayUpload } from "./lib/usage";
 
@@ -75,7 +75,7 @@ export const check = mutation({
       const saved = await savedSample(ctx.db);
       if (!saved) return no("The sample isn’t ready. Choose your own files.");
       const mediaId = await ctx.db.insert("media", {
-        reviewId: review._id, sha256: SAMPLE_SHA256[0], fileName: "Station.mp4", durationMs: saved.durationMs,
+        reviewId: review._id, sha256: SAMPLE_SHA256[0], fileName: SAMPLE_FILE, durationMs: saved.durationMs,
         state: "completed", model: saved.model, attempt: 0, submissions: 0,
       });
       await ctx.db.insert("transcripts", { mediaId, words: saved.words });

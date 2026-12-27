@@ -1,7 +1,10 @@
 import type { DatabaseReader } from "../_generated/server";
 
-/** public/sample/Station.mp4, as SHA-256 in both of the ways it can be written. */
-export const SAMPLE_SHA256 = ["3cccc1aa66494ce7d64c667a93c3635e79625ce8805edec6cb3b48d47a4ffc43", "PMzBqmZJTOfWTGZ6k8NjXnliXOiAXt7GyztI1HpP/EM="];
+/** Our own sample film, in public/sample/. */
+export const SAMPLE_FILE = "Short-film.mp4";
+/** That file's SHA-256, in both of the ways it can be written. */
+export const SAMPLE_SHA256 = ["c694c1b40250cbfd6c05e5dad0b97cb17d8bc849535c9ff503d2c945aaa568f5", "xpTBtAJQy/1sBeXa0Ll8sX2LyElTXJ/1A9LJRaqlaPU="];
 
-/** What AssemblyAI heard the first time someone checked the sample video, if that has happened. */
-export const savedSample = (db: DatabaseReader) => db.query("samples").first();
+/** What AssemblyAI heard the first time someone checked this film, if that has happened. Words saved for an earlier film don't count. */
+export const savedSample = (db: DatabaseReader) =>
+  db.query("samples").withIndex("by_sha256", (q) => q.eq("sha256", SAMPLE_SHA256[0])).first();

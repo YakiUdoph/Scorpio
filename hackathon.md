@@ -13,7 +13,7 @@
 - **Auth:** none (no accounts: each check opens only with the 256-bit secret in its private link)
 - **AI models:** assemblyai-stt-3-7
 - **Started:** 2026-12-24T13:48:30Z
-- **Last updated:** 2026-12-27T15:18:00Z
+- **Last updated:** 2026-12-27T15:48:00Z
 
 ## Partner evidence
 
@@ -133,3 +133,15 @@ headline. The scene is now sized by the height of the window, short windows get 
 slightly smaller scene, and the gate fades out before it reaches the words
 (`app/globals.css`, `app/scene.tsx`). Measured through the whole loop at eight window
 sizes from 1280 x 593 to 2560 x 1300: the sign no longer touches any text.
+
+### 2026-12-27 - working tree, a sample film with people
+The drawn sample film was replaced by a 15-second film with real footage and a
+generated voice: a crew, an editor, a man on a train, a viewer. The subtitles come
+from an earlier cut with a section about a different ending, so the caption talks about
+a director while the film shows a train (`public/sample/`, `app/checker.tsx`).
+
+Saved words now belong to one film by its SHA-256, so the old film's words can't be
+used for the new one (`convex/lib/sample.ts`, `convex/schema.ts`, `convex/jobs.ts`).
+AssemblyAI hears the new film the first time someone runs the sample after release.
+Before that, two local speech models heard every word of it. 100 automated tests pass,
+with a simulated speech service.

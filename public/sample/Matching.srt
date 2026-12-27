@@ -1,15 +1,15 @@
 1
-00:00:00,000 --> 00:00:02,770
-The crew met at the station before sunrise.
+00:00:00,450 --> 00:00:03,430
+The crew filmed all day under hot lights.
 
 2
-00:00:03,770 --> 00:00:06,530
-They counted the boxes on the platform.
+00:00:04,020 --> 00:00:06,570
+That night, the editor cut the scenes together.
 
 3
-00:00:07,530 --> 00:00:09,980
-The green truck arrived at the north gate.
+00:00:07,500 --> 00:00:10,100
+By Friday, people were watching it on the train.
 
 4
-00:00:10,980 --> 00:00:13,655
-Inside were six crates of yellow paint.
+00:00:11,000 --> 00:00:13,210
+One viewer wrote back to say thank you.

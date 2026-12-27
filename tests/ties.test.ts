@@ -4,13 +4,14 @@ import { ties } from "../app/ties";
 import { compare, type Word } from "../convex/lib/compare";
 import { parseSrt, type Cue } from "../convex/lib/srt";
 
-const station = JSON.parse(readFileSync("tests/recorded/station.json", "utf8")) as { words: Word[]; durationMs: number };
+// Our sample film, heard by a local speech model. Not AssemblyAI.
+const film = JSON.parse(readFileSync("tests/recorded/short-film.json", "utf8")) as { words: Word[]; durationMs: number };
 const cuesOf = (text: string): Cue[] => {
   const p = parseSrt(text);
   if (!p.ok) throw new Error(p.error);
   return p.cues;
 };
-const draw = (cues: Cue[]) => ties(cues, compare(cues, station.words, station.durationMs));
+const draw = (cues: Cue[]) => ties(cues, compare(cues, film.words, film.durationMs));
 const read = (name: string) => readFileSync(`public/sample/${name}`, "utf8");
 
 test("matching captions are tied straight down", () => {

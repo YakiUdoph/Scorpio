@@ -1,15 +1,14 @@
-// node scripts/sample/make.mjs   Redraws the sample film and the share image. The front page draws its own copy (app/scene.tsx).
+// node scripts/sample/make.mjs   Redraws the test film in fixtures/ and the share image. The front page draws its own copy (app/scene.tsx).
 // Needs ffmpeg and Google Chrome. The voice is copied unchanged from the film it replaces.
 import { chromium } from "@playwright/test";
 import { execFileSync, spawn } from "node:child_process";
-import { createHash } from "node:crypto";
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { DURATION, frame, gateBack, truck } from "./scenes.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
-const film = resolve(root, "public/sample/Station.mp4");
+const film = resolve(root, "fixtures/Station.mp4");
 const temp = mkdtempSync(join(tmpdir(), "scorpio-"));
 const FPS = 24;
 const font = readFileSync(resolve(root, "node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2")).toString("base64");
@@ -34,7 +33,6 @@ await done;
 const sound = (f) => execFileSync("ffmpeg", ["-v", "error", "-i", f, "-map", "0:a", "-c", "copy", "-f", "md5", "-"], { encoding: "utf8" }).trim();
 if (sound(out) !== sound(film)) throw new Error("The voice changed, so the saved words would no longer be true.");
 copyFileSync(out, film);
-copyFileSync(out, resolve(root, "fixtures/Station.mp4"));
 
 await page.setViewportSize({ width: 1200, height: 630 });
 await page.setContent(`<style>${face}body{margin:0;position:relative;overflow:hidden;font-family:"Atkinson Hyperlegible Next Variable"}svg{display:block;margin-top:-22px}
@@ -45,7 +43,3 @@ await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: resolve(root, "app/opengraph-image.png") });
 await browser.close();
 rmSync(temp, { recursive: true });
-
-const digest = createHash("sha256").update(readFileSync(film)).digest();
-console.log(`Put these in convex/lib/sample.ts:\n["${digest.toString("hex")}", "${digest.toString("base64")}"]`);
-

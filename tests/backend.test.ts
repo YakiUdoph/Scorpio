@@ -13,6 +13,12 @@ const modules = import.meta.glob("../convex/**/*.ts");
 const VIDEO = readFileSync("fixtures/Station.mp4");
 const MATCHING = { name: "Matching.srt", text: readFileSync("fixtures/Matching.srt", "utf8") };
 const OTHER = { name: "Other-cut.srt", text: readFileSync("fixtures/Other-cut.srt", "utf8") };
+/** Our sample film, its subtitles, and its words as heard by a local speech model. */
+const FILM = new Uint8Array(readFileSync("public/sample/Short-film.mp4"));
+const FILM_RIGHT = { name: "Matching.srt", text: readFileSync("public/sample/Matching.srt", "utf8") };
+const FILM_WRONG = { name: "Earlier-cut.srt", text: readFileSync("public/sample/Earlier-cut.srt", "utf8") };
+const FILM_WORDS = (JSON.parse(readFileSync("tests/recorded/short-film.json", "utf8")) as { words: { t: string; s: number; e: number; c: number }[] })
+  .words.map((w) => ({ text: w.t, start: w.s, end: w.e, confidence: w.c, speaker: null }));
 const fake = new FakeProvider();
 /** Files behind their Convex addresses, and how much of each was read. */
 const files = new Map<string, Uint8Array>();
@@ -392,7 +398,7 @@ describe("limits that keep the public site up", () => {
   });
   test("the sample is heard once, then checked from saved words even with no allowance left", async () => {
     const t = setup();
-    const sample = async (secret: string, subtitles = OTHER) => {
+    const sample = async (secret: string, subtitles = FILM_WRONG) => {
       await t.mutation(api.reviews.create, { secret });
       return await t.mutation(api.reviews.check, { secret, requestId: `request-${++requests}`, subtitles, sample: true });
     };
@@ -405,8 +411,13 @@ describe("limits that keep the public site up", () => {
     await settle(t);
     expect(await t.query(api.reviews.sampleReady, {})).toBe(false);
 
-    await start(t, A, OTHER, new Uint8Array(readFileSync("public/sample/Station.mp4")));
+    // Words saved for an earlier film don't count, and are cleared once the new film has been heard.
+    await t.run(async (ctx) => { await ctx.db.insert("samples", { words: [{ t: "old", s: 0, e: 100, c: 1 }], durationMs: 1000, model: "old" }); });
+    expect(await t.query(api.reviews.sampleReady, {})).toBe(false);
+    fake.words = FILM_WORDS;
+    await start(t, A, FILM_WRONG, FILM);
     await settle(t);
+    expect(await t.run(async (ctx) => (await ctx.db.query("samples").collect()).map((x) => x.model))).toEqual(["simulated"]);
     expect(await view(t)).toMatchObject({ savedSample: false });
     expect(await t.query(api.reviews.sampleReady, {})).toBe(true);
     await t.mutation(api.reviews.remove, { secret: A });
@@ -417,8 +428,8 @@ describe("limits that keep the public site up", () => {
     expect(await start(t, secretFor("e"))).toMatchObject({ ok: false });
     expect(await sample(B)).toEqual({ ok: true });
     await settle(t);
-    expect(await view(t, B)).toMatchObject({ savedSample: true, video: { url: null }, result: { verdict: "mismatch" } });
-    expect(await swap(t, MATCHING, B)).toEqual({ ok: true });
+    expect(await view(t, B)).toMatchObject({ savedSample: true, video: { name: "Short-film.mp4", url: null }, result: { verdict: "mismatch", findings: [{ cause: "removed" }] } });
+    expect(await swap(t, FILM_RIGHT, B)).toEqual({ ok: true });
     await settle(t);
     expect(await view(t, B)).toMatchObject({ number: 2, result: { verdict: "clear" } });
     expect([fake.submits, bytesRead]).toEqual([submits, before]);

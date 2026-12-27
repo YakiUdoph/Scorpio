@@ -98,7 +98,8 @@ export const transcribed = internalMutation({
     await ctx.db.patch("media", mediaId, { state: "completed", error: undefined, model });
     await eraseLater(ctx, providerJobId); // Scorpio has its own copy now.
     if (SAMPLE_SHA256.includes(media.sha256) && words.length && !(await savedSample(ctx.db))) {
-      await ctx.db.insert("samples", { words, durationMs: media.durationMs ?? 0, model });
+      for (const old of await ctx.db.query("samples").take(10)) await ctx.db.delete("samples", old._id); // Words of an earlier film.
+      await ctx.db.insert("samples", { sha256: SAMPLE_SHA256[0], words, durationMs: media.durationMs ?? 0, model });
     }
 
     const review = await ctx.db.get("reviews", media.reviewId);

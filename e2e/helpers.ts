@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
 
 export const live = process.env.MODE === "live";
@@ -6,6 +7,9 @@ export const WAIT = live ? 180_000 : 45_000;
 export const STATION = "fixtures/Station.mp4";
 export const OTHER = "fixtures/Other-cut.srt";
 export const MATCHING = "fixtures/Matching.srt";
+/** What the simulated service hears in our sample film. The words come from a local speech model. */
+export const SAMPLE_WORDS = (JSON.parse(readFileSync("tests/recorded/short-film.json", "utf8")) as { words: { t: string; s: number; e: number; c: number }[] })
+  .words.map((w) => ({ text: w.t, start: w.s, end: w.e, confidence: w.c, speaker: null }));
 
 type Audit = {
   videos: { state: string; transcriptionRequests: number; model: string | null }[];

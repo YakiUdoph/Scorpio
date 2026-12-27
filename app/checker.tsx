@@ -3,6 +3,7 @@ import { useConvex, useConvexConnectionState, useQuery } from "convex/react";
 import { useEffect, useRef, useState, useSyncExternalStore, type DragEvent } from "react";
 import { api } from "../convex/_generated/api";
 import type { Id } from "../convex/_generated/dataModel";
+import { SAMPLE_FILE } from "../convex/lib/sample";
 import { parseSrt, type Cue } from "../convex/lib/srt";
 import { newSecret, readSubtitles, upload, videoProblem, type Subtitles } from "./files";
 import { Lanes } from "./lanes";
@@ -22,6 +23,7 @@ function setSecret(secret: string | null) {
   history.replaceState(null, "", secret ? PREFIX + secret : location.pathname);
   dispatchEvent(new HashChangeEvent("hashchange"));
 }
+const SAMPLE_URL = `/sample/${SAMPLE_FILE}`;
 const STILLS = 10;
 const noCues: Cue[] = [];
 const FAILED = "That didn’t go through. Check your connection and try again.";
@@ -67,7 +69,7 @@ export function Checker() {
   const pair = review?.pair ?? null;
   const connection = useConnectionNote();
   // The sample plays from this site, so it never uses the storage service.
-  const videoUrl = pair?.savedSample ? "/sample/Station.mp4" : pair?.video.url;
+  const videoUrl = pair?.savedSample ? SAMPLE_URL : pair?.video.url;
 
   const [video, setVideo] = useState<File | null>(null);
   const [sampleVideo, setSampleVideo] = useState<File | null>(null);
@@ -89,7 +91,7 @@ export function Checker() {
   useEffect(() => {
     if (!video && !savedSample) return;
     let stale = false;
-    const url = video ? URL.createObjectURL(video) : "/sample/Station.mp4";
+    const url = video ? URL.createObjectURL(video) : SAMPLE_URL;
     void stills(url, STILLS).then((made) => {
       if (video) URL.revokeObjectURL(url);
       if (stale) return;
@@ -177,7 +179,7 @@ export function Checker() {
     let ready: { film: File; words: Subtitles } | undefined;
     await run("Loading our sample…", async () => {
       try {
-        const [film, file] = await Promise.all(["Station.mp4", "Earlier-cut.srt"].map(sampleFile));
+        const [film, file] = await Promise.all([SAMPLE_FILE, "Earlier-cut.srt"].map(sampleFile));
         const read = await readSubtitles(file);
         if (!read.ok) return read;
         await pickVideo(film);
@@ -265,7 +267,7 @@ export function Checker() {
               {busy ?? "Check subtitles"}
             </button>
             <button disabled={!!busy} onClick={() => pickSample(false)}>Use our sample</button>
-            <p>No files to hand? The sample is a 16-second film with subtitles from an earlier cut.</p>
+            <p>No files to hand? The sample is a 15-second film with subtitles from an earlier cut.</p>
           </div>
           <p id="limits" className="fine">
             English speech, H.264 video, up to 10 minutes. Your video is processed by AssemblyAI in the EU, which turns its speech into text.
@@ -349,6 +351,7 @@ export function Checker() {
         <p className="fine">
           {savedSample && "This is our sample. AssemblyAI listened to it earlier and Scorpio saved the words, so nothing was sent this time. Your subtitles are still compared now. "}
           Anyone with the private link can see, change or delete this check.
+          {isSample && " The sample film uses footage from Pexels and a voice from elevenlabs.io."}
         </p>
       </section>
     </main>

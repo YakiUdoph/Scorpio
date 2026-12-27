@@ -2,7 +2,7 @@
 import { copyFileSync, readFileSync, statSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { LINES, wordsFrom } from "../tests/fake-provider.mjs";
-import { audit, choose, fakeState, heading, live, MATCHING, OTHER, secretOf, setting, STATION } from "./helpers";
+import { audit, choose, fakeState, heading, live, MATCHING, OTHER, SAMPLE_WORDS, secretOf, setting, STATION } from "./helpers";
 
 test.skip(live, "Failures are only forced on the simulated service.");
 test.beforeEach(async () => { await fakeState("POST", {}); });
@@ -89,6 +89,7 @@ test("a section added or removed is named, with where it stops and starts matchi
 });
 
 test("the sample needs no files, names the removed section, and clears in one click", async ({ page }) => {
+  await fakeState("PATCH", { words: SAMPLE_WORDS });
   await page.goto("/");
   await page.getByRole("button", { name: "Use our sample" }).click();
   await page.getByRole("button", { name: "Check subtitles" }).click();
@@ -113,7 +114,7 @@ test("the sample needs no files, names the removed section, and clears in one cl
     await expect(page.getByText("so nothing was sent this time")).toBeVisible();
     await page.getByRole("button", { name: "Play this part" }).click();
     await expect.poll(() => page.locator("video").evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(7);
-    expect(await page.locator("video").evaluate((v: HTMLVideoElement) => new URL(v.currentSrc).pathname)).toBe("/sample/Station.mp4");
+    expect(await page.locator("video").evaluate((v: HTMLVideoElement) => new URL(v.currentSrc).pathname)).toBe("/sample/Short-film.mp4");
     await page.getByRole("button", { name: "Try the matching subtitles" }).click();
     await expect(heading(page)).toHaveText("No mismatch found in the speech checked", { timeout: 45_000 });
     await expect(page.getByRole("button", { name: "Try the matching subtitles" })).toHaveCount(0);
@@ -123,13 +124,14 @@ test("the sample needs no files, names the removed section, and clears in one cl
   } finally {
     setting("SCORPIO_DAILY_TRANSCRIPTIONS", "1000");
   }
-  for (const f of ["Station.mp4", "Matching.srt"]) {
+  for (const f of ["Short-film.mp4", "Earlier-cut.srt", "Matching.srt"]) {
     const served = await page.request.get(`/sample/${f}`);
-    expect((await served.body()).equals(readFileSync(`fixtures/${f}`)), f).toBe(true);
+    expect((await served.body()).equals(readFileSync(`public/sample/${f}`)), f).toBe(true);
   }
 });
 
 test("one click on the front page shows a caught mistake; its animation can be paused", async ({ page }) => {
+  await fakeState("PATCH", { words: SAMPLE_WORDS });
   await page.goto("/");
   await page.getByRole("button", { name: "Pause" }).click();
   expect(await page.locator(".truck").evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("paused");

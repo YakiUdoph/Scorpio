@@ -15,7 +15,7 @@ Contents: [summary](#summary) · [live test](#the-live-test) · [labelled test](
 | A late result can't replace a newer one | The first comparison was run again after the second had finished | **Forced**, see below | `finishedAt` in the live files, `tests/backend.test.ts` |
 | Outages, rate limits, lost answers and slow jobs | Automated tests | Simulated | `tests/backend.test.ts`, `e2e/failures.spec.ts` |
 | Another visitor can't read, change or delete a check | Automated tests | Simulated | `tests/backend.test.ts` |
-| The public site works | By hand in Chrome on 27 December, at desktop and phone size | **Real** for the first sample and one 62-second upload, saved words after that | [`hackathon.md`](../hackathon.md) |
+| The public site works | By hand in Chrome on 27 December, at desktop and phone size | **Real** for the first sample and one 62-second upload, saved words after that. The sample film was replaced later the same day | [`hackathon.md`](../hackathon.md) |
 
 ## The live test
 
@@ -123,7 +123,7 @@ Each is a single measurement, not an average.
 - **Trying again could have paid twice** when AssemblyAI couldn't be asked about an earlier lost request. Scorpio now stops and says it isn't sure.
 - **A quick click could send the earlier files again** while the sample was loading. Found on the public site, fixed, and covered by a test.
 - **Two test assertions passed no matter what.** They now check the text they were meant to.
-- **A first new sample failed on the public site.** The daily limit refused its video, so the page was put back within minutes. The sample there now uses words AssemblyAI had already heard.
+- **A first new sample failed on the public site.** The daily limit refused its video, so the page was put back within minutes. The redesign after it kept a film AssemblyAI had already heard.
 
 ## Not tested
 

@@ -10,14 +10,14 @@ Built for [Build Break](https://buildbreak.sh) with **[Convex](https://www.conve
 
 ## Try it in one minute
 
-1. Open the [live site](https://scorpio-subtitles.vercel.app) and press **See it catch a mistake**. It loads a 16-second film with subtitles from an earlier cut.
-2. The answer is **Check 00:07**, "A section was removed from the video". Press **Play this part** to hear a green truck while the caption talks about a ferry.
+1. Open the [live site](https://scorpio-subtitles.vercel.app) and press **See it catch a mistake**. It loads a 15-second film with subtitles from an earlier cut.
+2. The answer is **Check 00:07**, "A section was removed from the video". Press **Play this part** and you hear about people watching on a train, while the caption talks about a director.
 3. Press **Try the matching subtitles**. The warning clears, and the video is not transcribed again.
 4. To see Convex keep two views in step, copy the private link into a second tab before step 3. Both change.
 
 Have your own files? Use an English MP4 (H.264, up to 50 MB and 10 minutes) and its SRT.
 
-![The result on the live site: Check 00:07, a section was removed from the video. Lines join each caption to the moment it is spoken, and two captions that are never spoken are knocked out of place.](docs/images/result.jpg)
+![The result for the sample: Check 00:07, a section was removed from the video. Lines join each caption to the moment it is spoken, and two captions that are never spoken are knocked out of place.](docs/images/result.jpg)
 
 ## Why it exists
 
@@ -172,7 +172,9 @@ Checking whether subtitles fit a video is not a new idea. [m314ss](https://githu
 
 ## Credits
 
-The sample film is original, with a synthetic voice. `scripts/sample/` draws its pictures.
+Sample film: footage from [Pexels](https://www.pexels.com/license/) by [Ron Lach](https://www.pexels.com/video/a-cameraman-preparing-for-the-shooting-production-8089126/), [rohit managre](https://www.pexels.com/video/professional-video-editing-at-workstation-35820856/), [MART PRODUCTION](https://www.pexels.com/video/man-using-mobile-phone-inside-a-train-7251019/) and [SHVETS production](https://www.pexels.com/video/woman-with-curly-hair-using-a-laptop-7196107/), cut together by us. The voice is generated with [elevenlabs.io](https://elevenlabs.io).
+
+The test film in `fixtures/` is original, with a synthetic voice. `scripts/sample/` draws its pictures.
 
 Type: [Archivo](https://github.com/Omnibus-Type/Archivo) by Omnibus-Type and [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) by the Braille Institute (both [SIL Open Font License 1.1](https://openfontlicense.org/)).
 
