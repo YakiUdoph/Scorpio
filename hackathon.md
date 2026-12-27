@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** assemblyai-stt-3-7
 - **Started:** 2026-12-24T13:48:30Z
-- **Last updated:** 2026-12-27T13:35:00Z
+- **Last updated:** 2026-12-27T14:23:00Z
 
 ## Partner evidence
 
@@ -88,3 +88,21 @@ subtitles, deleting the check and its video, and the limit for one visitor. The
 check found one bug: a quick click could send the earlier files again while the
 sample was loading. It is fixed, with a test (`app/checker.tsx`,
 `e2e/failures.spec.ts`). Not yet done: a test by an independent editor.
+
+### 2026-12-27 - redesign, after the entry was sent
+The front page now acts out the mistake Scorpio finds, and "See it catch a mistake"
+runs the sample in one click. The sample says "A section was removed from the video",
+with where the captions stop matching and match again. "Try the matching subtitles"
+swaps in the right file without a download. After a check, the video and subtitles sit
+on one time line (`app/scene.tsx`, `app/lanes.tsx`, `app/ties.ts`, `app/checker.tsx`).
+
+The sample film was redrawn by `scripts/sample/`. Its sound is unchanged, so the words
+AssemblyAI heard earlier still apply and nothing was sent again. The matching code
+didn't change. 99 automated tests and 13 Chrome tests pass with a simulated speech
+service. The sample, playback, the matching subtitles and deletion were checked on the
+public site, on desktop and at phone size. An earlier version with another sample
+clip failed its check on the public site the same day and was taken back.
+
+This log's "Last updated" time was wrong in the first release and is now corrected.
+README and FOUNDATION link the source of m314ss's 893 titles. Not yet done: a test by
+an independent editor.

@@ -7,7 +7,9 @@ const LEAD_MS = 1000;
 const TAIL_MS = 600;
 
 /** The uploaded video with the uploaded subtitles drawn over it. */
-export function Player({ url, cues, ref }: { url: string; cues: Cue[]; ref: Ref<PlayerHandle> }) {
+export function Player({ url, cues, ref, onTime, onLength }: {
+  url: string; cues: Cue[]; ref: Ref<PlayerHandle>; onTime: (ms: number) => void; onLength: (ms: number) => void;
+}) {
   const video = useRef<HTMLVideoElement>(null);
   const track = useRef<TextTrack | null>(null);
   const stopAt = useRef<number | null>(null);
@@ -41,7 +43,10 @@ export function Player({ url, cues, ref }: { url: string; cues: Cue[]; ref: Ref<
       <video
         ref={video} src={url} controls playsInline preload="metadata" aria-label="Your video"
         onError={() => setBroken(true)}
+        onLoadedMetadata={(e) => onLength(e.currentTarget.duration * 1000)}
+        onSeeked={(e) => onTime(e.currentTarget.currentTime * 1000)}
         onTimeUpdate={(e) => {
+          onTime(e.currentTarget.currentTime * 1000);
           if (stopAt.current !== null && e.currentTarget.currentTime >= stopAt.current) {
             e.currentTarget.pause();
             stopAt.current = null;

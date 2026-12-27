@@ -88,11 +88,14 @@ test("a section added or removed is named, with where it stops and starts matchi
   await expect(page.locator(".when")).toHaveText(/Matches again\s*00:07, with captions 5 seconds late from there on/);
 });
 
-test("the sample needs no files, and its matching subtitles can be downloaded", async ({ page }) => {
+test("the sample needs no files, names the removed section, and clears in one click", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Use our sample" }).click();
   await page.getByRole("button", { name: "Check subtitles" }).click();
   await expect(heading(page)).toHaveText("Check 00:07", { timeout: 45_000 });
+  await expect(page.getByText("A section was removed from the video")).toBeVisible();
+  await expect(page.locator(".when")).toHaveText(/Stops matching\s*00:07\s*Matches again\s*00:07, with captions 7 seconds late from there on/);
+  await expect(page.getByRole("img", { name: /captions stop matching at 00:07/ })).toBeVisible();
   // Someone has checked it before, so with no allowance left it still works, and says why.
   setting("SCORPIO_DAILY_TRANSCRIPTIONS", "0");
   try {
@@ -111,18 +114,29 @@ test("the sample needs no files, and its matching subtitles can be downloaded", 
     await page.getByRole("button", { name: "Play this part" }).click();
     await expect.poll(() => page.locator("video").evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(7);
     expect(await page.locator("video").evaluate((v: HTMLVideoElement) => new URL(v.currentSrc).pathname)).toBe("/sample/Station.mp4");
-    await page.getByLabel("Replace subtitles").setInputFiles(MATCHING);
+    await page.getByRole("button", { name: "Try the matching subtitles" }).click();
     await expect(heading(page)).toHaveText("No mismatch found in the speech checked", { timeout: 45_000 });
+    await expect(page.getByRole("button", { name: "Try the matching subtitles" })).toHaveCount(0);
     await page.reload();
     await expect(heading(page)).toHaveText("No mismatch found in the speech checked");
     expect((await fakeState()).submits).toBe(submits);
   } finally {
     setting("SCORPIO_DAILY_TRANSCRIPTIONS", "1000");
   }
-  for (const f of ["Station.mp4", "Other-cut.srt", "Matching.srt"]) {
+  for (const f of ["Station.mp4", "Matching.srt"]) {
     const served = await page.request.get(`/sample/${f}`);
     expect((await served.body()).equals(readFileSync(`fixtures/${f}`)), f).toBe(true);
   }
+});
+
+test("one click on the front page shows a caught mistake; its animation can be paused", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Pause" }).click();
+  expect(await page.locator(".truck").evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("paused");
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "See it catch a mistake" }).click();
+  await expect(heading(page)).toHaveText("Check 00:07", { timeout: 45_000 });
+  await expect(page.getByText("A section was removed from the video")).toBeVisible();
 });
 
 test("double click, renamed files and shifted subtitles", async ({ page }) => {
@@ -179,8 +193,10 @@ test("keyboard only", async ({ page }) => {
     const el = document.activeElement as HTMLElement;
     return el.closest("label")?.innerText || el.innerText || el.getAttribute("aria-label") || el.tagName;
   });
-  await page.keyboard.press("Tab");
-  expect(await focused()).toBe("Choose video");
+  for (const name of ["See it catch a mistake", "Check my own files", "Pause", "Choose video"]) {
+    await page.keyboard.press("Tab");
+    expect(await focused()).toBe(name);
+  }
   await page.keyboard.press("Enter");
   await expect(page.getByText("Station.mp4")).toBeVisible();
   await page.keyboard.press("Tab");

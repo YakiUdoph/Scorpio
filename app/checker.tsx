@@ -1,11 +1,15 @@
 "use client";
 import { useConvex, useConvexConnectionState, useQuery } from "convex/react";
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type DragEvent } from "react";
 import { api } from "../convex/_generated/api";
 import type { Id } from "../convex/_generated/dataModel";
+import { parseSrt, type Cue } from "../convex/lib/srt";
 import { newSecret, readSubtitles, upload, videoProblem, type Subtitles } from "./files";
+import { Lanes } from "./lanes";
 import { Player, type PlayerHandle } from "./player";
 import { Result } from "./result";
+import { Scene } from "./scene";
+import { stills } from "./thumbs";
 
 // The secret stays in the part of the address that browsers never send to a server.
 const PREFIX = "#check=";
@@ -18,6 +22,8 @@ function setSecret(secret: string | null) {
   history.replaceState(null, "", secret ? PREFIX + secret : location.pathname);
   dispatchEvent(new HashChangeEvent("hashchange"));
 }
+const STILLS = 10;
+const noCues: Cue[] = [];
 const FAILED = "That didn’t go through. Check your connection and try again.";
 
 function FileButton(props: { label: string; accept: string; disabled?: boolean; describedBy?: string; onPick: (file: File) => void }) {
@@ -34,6 +40,12 @@ function FileButton(props: { label: string; accept: string; disabled?: boolean; 
       <span>{props.label}</span>
     </label>
   );
+}
+
+async function sampleFile(name: string): Promise<File> {
+  const res = await fetch(`/sample/${name}`);
+  if (!res.ok) throw new Error("sample");
+  return new File([await res.blob()], name);
 }
 
 function useConnectionNote(): string | null {
@@ -64,9 +76,33 @@ export function Checker() {
   const [busy, setBusy] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [length, setLength] = useState<number | null>(null);
+  const [pictures, setPictures] = useState<string[]>([]);
+  const playhead = useRef<HTMLDivElement>(null);
+  const desk = useRef<HTMLElement>(null);
   const working = useRef(false);
   const player = useRef<PlayerHandle>(null);
   const panel = useRef<HTMLElement>(null);
+
+  // The time line shows small stills of the video: from the file chosen here, or from our own sample.
+  const savedSample = pair?.savedSample ?? false;
+  useEffect(() => {
+    if (!video && !savedSample) return;
+    let stale = false;
+    const url = video ? URL.createObjectURL(video) : "/sample/Station.mp4";
+    void stills(url, STILLS).then((made) => {
+      if (video) URL.revokeObjectURL(url);
+      if (stale) return;
+      setPictures(made.pictures);
+      if (made.length) setLength(made.length);
+    });
+    return () => { stale = true; };
+  }, [video, savedSample]);
+  const chosen = subtitles ? parseSrt(subtitles.text) : null;
+  function moveHead(ms: number) {
+    const el = playhead.current;
+    if (el) el.style.left = `${Math.min(100, (ms / Number(el.dataset.total)) * 100)}%`;
+  }
 
   // The form is replaced by the result, so keyboard focus moves with it.
   const shown = pair !== null;
@@ -93,7 +129,7 @@ export function Checker() {
     }
   }
 
-  const send = (nextSubtitles: Subtitles, nextVideo: File | null) =>
+  const send = (nextSubtitles: Subtitles, nextVideo: File | null, ours: File | null = sampleVideo) =>
     run("Checking subtitles…", async () => {
       const key = secret ?? newSecret();
       if (!secret) {
@@ -101,7 +137,7 @@ export function Checker() {
         if (!made.ok) return made;
       }
       let sent: { storageId: Id<"_storage">; name: string } | undefined;
-      const sample = nextVideo !== null && nextVideo === sampleVideo && (await convex.query(api.reviews.sampleReady, {}));
+      const sample = nextVideo !== null && nextVideo === ours && (await convex.query(api.reviews.sampleReady, {}));
       if (nextVideo && !sample) {
         const target = await convex.mutation(api.reviews.createUploadUrl, { secret: key });
         if (!target.ok) return target;
@@ -125,6 +161,8 @@ export function Checker() {
     setProblem(null);
     const bad = await videoProblem(file).catch(() => "Scorpio couldn’t read this file. Choose it again.");
     if (bad) return setProblem(bad);
+    setPictures([]);
+    setLength(null);
     setVideo(file);
   }
   async function pickSubtitles(file: File, sendNow: boolean) {
@@ -135,26 +173,43 @@ export function Checker() {
     else setSubtitles(read.subtitles);
   }
   // Runs like a check, so files chosen earlier can't be sent while the sample is still loading.
-  const pickSample = () =>
-    run("Loading our sample…", async () => {
+  async function pickSample(thenCheck: boolean) {
+    let ready: { film: File; words: Subtitles } | undefined;
+    await run("Loading our sample…", async () => {
       try {
-        const [film, words] = await Promise.all(["Station.mp4", "Other-cut.srt"].map(async (name) => {
-          const res = await fetch(`/sample/${name}`);
-          if (!res.ok) throw new Error("sample");
-          return new File([await res.blob()], name);
-        }));
+        const [film, file] = await Promise.all(["Station.mp4", "Earlier-cut.srt"].map(sampleFile));
+        const read = await readSubtitles(file);
+        if (!read.ok) return read;
         await pickVideo(film);
         setSampleVideo(film);
-        await pickSubtitles(words, false);
+        setSubtitles(read.subtitles);
+        ready = { film, words: read.subtitles };
         return { ok: true };
       } catch {
         return { ok: false, error: "The sample didn’t load. Try again, or choose your own files." };
       }
     });
+    if (thenCheck && ready) await send(ready.words, ready.film, ready.film);
+  }
+  async function drop(e: DragEvent) {
+    e.preventDefault();
+    if (working.current) return;
+    for (const file of Array.from(e.dataTransfer.files).slice(0, 2)) {
+      if (/\.srt$/i.test(file.name)) await pickSubtitles(file, false);
+      else await pickVideo(file);
+    }
+  }
+  const tryMatching = async () => {
+    const file = await sampleFile("Matching.srt").catch(() => null);
+    if (file) await pickSubtitles(file, true);
+    else setProblem("The sample didn’t load. Try again, or choose your own files.");
+  };
   function startOver() {
     setSecret(null);
     setVideo(null);
     setSubtitles(null);
+    setPictures([]);
+    setLength(null);
     setProblem(null);
     setAsking(false);
   }
@@ -166,84 +221,110 @@ export function Checker() {
     </>
   );
 
-  let body: ReactNode;
+  const title = <h1>Do these subtitles match your video?</h1>;
+  const small = <header className="bar"><p className="brand">Scorpio</p>{title}</header>;
+
   if (secret && review === undefined) {
-    body = <p role="status">Opening this check…</p>;
-  } else if (secret && review === null) {
-    body = (
-      <section className="card">
-        <h2>This check has been deleted or has expired</h2>
-        <button className="primary" onClick={startOver}>Start a new check</button>
-      </section>
-    );
-  } else if (!pair) {
-    body = (
-      <section className="card" aria-label="Choose files">
-        <div className="picks">
-          <div>
-            <FileButton label={video ? "Change video" : "Choose video"} accept="video/mp4,.mp4" disabled={!!busy} describedBy="limits" onPick={pickVideo} />
-            <p className="name">{video?.name ?? "No video chosen"}</p>
-          </div>
-          <div>
-            <FileButton label={subtitles ? "Change subtitles" : "Choose subtitles"} accept=".srt" disabled={!!busy} describedBy="limits" onPick={(f) => pickSubtitles(f, false)} />
-            <p className="name">{subtitles?.name ?? "No subtitles chosen"}</p>
-          </div>
-        </div>
-        {notes}
-        <button className="primary" disabled={!video || !subtitles || !!busy} onClick={() => video && subtitles && send(subtitles, video)}>
-          {busy ?? "Check subtitles"}
-        </button>
-        <p className="small">
-          No files to hand? <button className="link" disabled={!!busy} onClick={pickSample}>Use our sample</button> It’s a short
-          video with subtitles from another cut. Then try the <a className="link" href="/sample/Matching.srt" download>subtitles that match</a>.
-        </p>
-        <p id="limits" className="small">
-          Video: MP4 (H.264) with English speech, up to 50 MB and 10 minutes. Subtitles: SRT, saved as UTF-8.<br />
-          Your video is processed by AssemblyAI in the EU, which turns its speech into text. Scorpio asks AssemblyAI to
-          delete its copy after that, and deletes your files after 24 hours, or sooner if you delete the check.
-        </p>
-      </section>
-    );
-  } else {
-    body = (
-      <div className="workspace">
-        <section className="media" aria-label="Your files">
-          {videoUrl && <Player key={videoUrl} ref={player} url={videoUrl} cues={pair.subtitles.cues} />}
-          <p className="name"><b>Video</b> {pair.video.name}</p>
-          <p className="name"><b>Subtitles</b> <span data-testid="subtitle-name">{pair.subtitles.name}</span></p>
-          {pair.savedSample && (
-            <p className="small">
-              This is our sample. AssemblyAI listened to it earlier and Scorpio saved the words, so nothing was sent this time.
-              Your subtitles are still compared now.
-            </p>
-          )}
+    return <main>{small}<p className="notice" role="status">Opening this check…</p></main>;
+  }
+  if (secret && review === null) {
+    return (
+      <main>
+        {small}
+        <section className="notice">
+          <h2>This check has been deleted or has expired</h2>
+          <button className="primary" onClick={startOver}>Start a new check</button>
         </section>
-        <section className="card panel" ref={panel} tabIndex={-1} aria-label="Result">
-          <div role="status">
-            {pair.result ? (
-              <Result result={pair.result} onPlay={(f) => player.current?.playPart(f.start, Math.min(f.end, f.start + 10_000))} />
-            ) : pair.problem ? (
-              <>
-                <h2>These subtitles haven’t been checked</h2>
-                <p className="lead">{pair.problem.message}</p>
-              </>
-            ) : (
-              <>
-                <h2>Checking subtitles…</h2>
-                <p className="lead">{pair.step === "listening" ? "Listening to the speech in your video." : "Comparing the captions with the speech."}</p>
-              </>
-            )}
-          </div>
+      </main>
+    );
+  }
+  if (!pair) {
+    return (
+      <main>
+        <Scene busy={busy} onDemo={() => pickSample(true)} onOwn={() => {
+          const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          desk.current?.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+          desk.current?.querySelector("input")?.focus({ preventScroll: true });
+        }} />
+        <section className="desk" ref={desk} aria-label="Choose files" onDragOver={(e) => e.preventDefault()} onDrop={drop}>
+          <Lanes
+            videoHint={video ? undefined : "or drop your video here"} subtitleHint={subtitles ? undefined : "or drop your subtitles here"}
+            duration={length} pictures={pictures} cues={chosen?.ok ? chosen.cues : noCues}
+            videoHead={<>
+              <FileButton label={video ? "Change video" : "Choose video"} accept="video/mp4,.mp4" disabled={!!busy} describedBy="limits" onPick={pickVideo} />
+              <p className="name">{video?.name ?? "MP4, up to 50 MB"}</p>
+            </>}
+            subtitleHead={<>
+              <FileButton label={subtitles ? "Change subtitles" : "Choose subtitles"} accept=".srt" disabled={!!busy} describedBy="limits" onPick={(f) => pickSubtitles(f, false)} />
+              <p className="name">{subtitles?.name ?? "SRT, saved as UTF-8"}</p>
+            </>}
+          />
           {notes}
-          <div className="actions">
+          <div className="go">
+            <button className="primary" disabled={!video || !subtitles || !!busy} onClick={() => video && subtitles && send(subtitles, video)}>
+              {busy ?? "Check subtitles"}
+            </button>
+            <button disabled={!!busy} onClick={() => pickSample(false)}>Use our sample</button>
+            <p>No files to hand? The sample is a 16-second film with subtitles from an earlier cut.</p>
+          </div>
+          <p id="limits" className="fine">
+            English speech, H.264 video, up to 10 minutes. Your video is processed by AssemblyAI in the EU, which turns its speech into text.
+            Scorpio asks AssemblyAI to delete its copy after that, and deletes your files after 24 hours, or sooner if you
+            delete the check.
+          </p>
+        </section>
+      </main>
+    );
+  }
+
+  const isSample = savedSample || (video !== null && video === sampleVideo);
+  return (
+    <main>
+      <div className="screening" data-listening={(!pair.result && !pair.problem) || undefined}>
+        <div className="glow" aria-hidden="true"><i /><i /><i /><i /></div>
+        {small}
+        <div className="workspace">
+          <section className="media" aria-label="Your files">
+            {videoUrl && <Player key={videoUrl} ref={player} url={videoUrl} cues={pair.subtitles.cues} onTime={moveHead} onLength={setLength} />}
+          </section>
+          <section className="panel" ref={panel} tabIndex={-1} aria-label="Result">
+            <div role="status">
+              {pair.result ? (
+                <Result result={pair.result} onPlay={(f) => player.current?.playPart(f.start, Math.min(f.end, f.start + 10_000))} />
+              ) : pair.problem ? (
+                <>
+                  <h2>These subtitles haven’t been checked</h2>
+                  <p className="lead">{pair.problem.message}</p>
+                </>
+              ) : (
+                <>
+                  <h2>Checking subtitles…</h2>
+                  <p className="lead">{pair.step === "listening" ? "Listening to the speech in your video." : "Comparing the captions with the speech."}</p>
+                </>
+              )}
+            </div>
             {pair.problem?.canRetry && (
               <button className="primary" disabled={!!busy} onClick={() => run("Trying again…", () => convex.mutation(api.reviews.retry, { secret: secret! }))}>
                 Try again
               </button>
             )}
-            <FileButton label={busy ?? "Replace subtitles"} accept=".srt" disabled={!!busy} onPick={(f) => pickSubtitles(f, true)} />
-          </div>
-          <div className="quiet">
+          </section>
+        </div>
+      </div>
+      <section className="desk" aria-label="Time line and subtitles">
+        <Lanes
+          key={`${pair.number}-${pair.result ? "done" : "working"}`}
+          duration={length} pictures={pictures} cues={pair.subtitles.cues} result={pair.result} listening={!pair.result && !pair.problem} playhead={playhead}
+          videoHead={<><b>Video</b><p className="name">{pair.video.name}</p></>}
+          subtitleHead={<><b>Subtitles</b><p className="name" data-testid="subtitle-name">{pair.subtitles.name}</p></>}
+        />
+        {notes}
+        <div className="go">
+          <FileButton label={busy ?? "Replace subtitles"} accept=".srt" disabled={!!busy} onPick={(f) => pickSubtitles(f, true)} />
+          {isSample && pair.result && pair.result.verdict !== "clear" && (
+            <button disabled={!!busy} onClick={tryMatching}>Try the matching subtitles</button>
+          )}
+          <span className="quiet">
             <button className="link" onClick={async () => {
               try {
                 await navigator.clipboard.writeText(location.href);
@@ -263,20 +344,13 @@ export function Checker() {
             ) : (
               <button className="link" onClick={() => setAsking(true)}>Delete this check</button>
             )}
-          </div>
-          <p className="small">Anyone with the private link can see, change or delete this check.</p>
-        </section>
-      </div>
-    );
-  }
-
-  return (
-    <main className="page">
-      <header>
-        <p className="brand">Scorpio</p>
-        <h1>Do these subtitles match your video?</h1>
-      </header>
-      {body}
+          </span>
+        </div>
+        <p className="fine">
+          {savedSample && "This is our sample. AssemblyAI listened to it earlier and Scorpio saved the words, so nothing was sent this time. Your subtitles are still compared now. "}
+          Anyone with the private link can see, change or delete this check.
+        </p>
+      </section>
     </main>
   );
 }

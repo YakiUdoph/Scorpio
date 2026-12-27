@@ -80,7 +80,7 @@ Scored on the owner's own checklist, not the event's. Up from 72: one point for 
 
 **Against tools outside the event**, from their own documentation; none was run against Scorpio:
 
-- **m314ss** asks the same question. It already finds where another cut parts, and repairs it. Its published test covers 893 titles; ours covers 34 short pairs. It works from timing alone, so it can't show what was said or notice replaced words with the same timing.
+- **m314ss** asks the same question. It already finds where another cut parts, and repairs it. Its published test covers [893 titles](https://github.com/m314dev/m314ss/blob/818601ff4956cf8b34e52ef8b291a0bc125524ce/README.md?plain=1#L216); ours covers 34 short pairs. It works from timing alone, so it can't show what was said or notice replaced words with the same timing.
 - **submatch** compares words, reports pass, drift, fail or unsure, and ranks many files. It samples parts of the video and doesn't say what changed or where.
 - **alass** repairs timing across cuts and assumes the file is the right one.
 - **Nexidia QC** checked caption words for broadcasters and showed errors in a player. It is the closest commercial precedent. We couldn't tell whether it is still sold.
@@ -109,7 +109,7 @@ Reaching 90 needs evidence from real users, not more features. That is also why 
 | Screen reader, measured contrast, throttled load time | NOT VERIFIED |
 | Error monitoring | NOT VERIFIED: only Convex logs exist |
 | Backup and restore | NOT APPLICABLE: checks are temporary and deleted after 24 hours |
-| Public release | PASS: https://scorpio-subtitles.vercel.app, checked in a fresh browser on 27 December. First check of the sample 10.8 s, a 62-second upload 11.6 s |
+| Public release | PASS: https://scorpio-subtitles.vercel.app, checked in a fresh browser on 27 December. First check of the sample 10.8 s, a 62-second upload 11.6 s. The redesign was checked there the same day with the sample's saved words, 2 to 3 s |
 | Rollback, social preview, support contact | NOT VERIFIED |
 | Sign-in, payments, email, analytics | NOT APPLICABLE: not in the product |
 

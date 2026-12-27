@@ -53,16 +53,16 @@ export function Result({ result, onPlay }: { result: Comparison; onPlay: (f: Fin
             {result.verdict === "listen" && <span className="time">{timecode(first.start)} </span>}
             {lead(first)}
           </p>
+          <dl className="evidence">
+            {first.caption && <div className="burned"><dt>Caption</dt><dd>{first.caption}</dd></div>}
+            {first.heard && <div><dt>Heard in the video</dt><dd>{first.heard}</dd></div>}
+          </dl>
           {isEdit(first) && (
             <dl className="when">
               <div><dt>Stops matching</dt><dd>{timecode(first.start)}</dd></div>
               <div><dt>Matches again</dt><dd>{resumes(first)}</dd></div>
             </dl>
           )}
-          <dl className="evidence">
-            {first.caption && <div><dt>Caption</dt><dd>{first.caption}</dd></div>}
-            {first.heard && <div><dt>Heard in the video</dt><dd>{first.heard}</dd></div>}
-          </dl>
           {(first.cause === "removed" || first.cause === "replaced") && first.cueIds.length > 1 && (
             <p>{first.cueIds.length} captions here are never spoken.</p>
           )}

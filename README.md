@@ -2,7 +2,7 @@
 
 Do these subtitles belong to this cut? Scorpio compares a subtitle file with the words spoken in a video and plays the first place they part.
 
-**Try it: [scorpio-subtitles.vercel.app](https://scorpio-subtitles.vercel.app)**. Press **Use our sample**, then **Check subtitles**. No account needed.
+**Try it: [scorpio-subtitles.vercel.app](https://scorpio-subtitles.vercel.app)**. Press **See it catch a mistake**. No account needed.
 
 ## Run your own copy
 
@@ -20,7 +20,7 @@ npm run dev
 
 Paste the key at the prompt, so it stays out of your shell history.
 
-Open http://localhost:3000. Choose `fixtures/Station.mp4` and `fixtures/Other-cut.srt`, then press **Check subtitles**. Scorpio should point to 00:07, where the caption mentions a ferry and the recording describes a green truck. Press **Play this part** to hear it. **Use our sample** on the page loads the same two files for you. The first time, AssemblyAI listens to the sample. After that Scorpio uses the words it saved, says so on screen, and still compares your subtitles there and then. Then press **Replace subtitles** and choose `fixtures/Matching.srt`. Open the same address in a second tab to watch both change.
+Open http://localhost:3000. Choose `fixtures/Station.mp4` and `fixtures/Other-cut.srt`, then press **Check subtitles**. Scorpio should point to 00:07, where the caption mentions a ferry and the recording describes a green truck. Press **Play this part** to hear it. **Use our sample** on the page loads the same video with subtitles from an earlier cut, and shows “A section was removed from the video”. **Try the matching subtitles** then clears it in one click. The first time, AssemblyAI listens to the sample. After that Scorpio uses the words it saved, says so on screen, and still compares your subtitles there and then. Then press **Replace subtitles** and choose `fixtures/Matching.srt`. Open the same address in a second tab to watch both change.
 
 | Command | What it proves |
 |---|---|
@@ -79,7 +79,7 @@ Checking whether subtitles fit a video is not a new idea. These came first, and 
 
 | Tool | What it does | What differs here |
 |---|---|---|
-| [m314ss](https://github.com/m314dev/m314ss) | Asks the same question. Compares when captions start with when speech starts, rejects wrong subtitles and fixes timing, including subtitles from another cut | It doesn't look at the words, so it can't tell you what was said instead. Scorpio shows the caption beside the speech. m314ss works offline, fixes what it finds, and publishes a far larger test than ours, on 893 titles |
+| [m314ss](https://github.com/m314dev/m314ss) | Asks the same question. Compares when captions start with when speech starts, rejects wrong subtitles and fixes timing, including subtitles from another cut | It doesn't look at the words, so it can't tell you what was said instead. Scorpio shows the caption beside the speech. m314ss works offline, fixes what it finds, and publishes a far larger test than ours, on [893 titles](https://github.com/m314dev/m314ss/blob/818601ff4956cf8b34e52ef8b291a0bc125524ce/README.md?plain=1#L216) |
 | [submatch](https://github.com/vitormf/submatch) | The closest. Compares subtitle words with Whisper speech recognition, reports pass, drift, fail or unsure, and can score many subtitle files against one video | It samples 30-second windows and gives a score. Scorpio compares every caption with all the recognised speech, and plays the first place they part. submatch works offline, in dozens of languages and on long films |
 | [alass](https://github.com/kaegi/alass) | Re-times subtitles to a video in any language, including across ad breaks and director's cuts | It fixes timing and assumes the file is the right one. Scorpio fixes nothing; it tells you whether to use the file |
 | Nexidia QC | A commercial broadcast product. Its maker said it [checks that caption words match the audio](https://www.tvtechnology.com/the-wire-blog/thewireaspxentryid1394addview) (2013) and [shows caption errors in a review player](https://www.tvtechnology.com/news/nexidia-qc-v23-now-shipping) (2015) | It was built into broadcasters' systems. Scorpio is one web page for one editor. We couldn't tell whether Nexidia QC is still sold |
@@ -101,8 +101,10 @@ AssemblyAI gets a private address for your video and downloads the whole file fr
 
 To limit use, Scorpio counts uploads per visitor. It never stores your network address, only a scrambled form of it that can't be linked from one day to the next.
 
-The video in `fixtures/` is original, with a synthetic voice.
+The video in `fixtures/` is original, with a synthetic voice. Its pictures and the share image are drawn by `scripts/sample/`, and the front page by `app/scene.tsx`. Redrawing the pictures didn't change the voice, so results recorded with the earlier picture still apply.
 
 ## Credits
+
+Type: [Archivo](https://github.com/Omnibus-Type/Archivo) by Omnibus-Type and [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), made by the Braille Institute to be easy to read (both [SIL Open Font License 1.1](https://openfontlicense.org/)).
 
 The labelled test uses the words of [LibriSpeech](https://www.openslr.org/31/) recordings (dev-clean-2, by Vassil Panayotov and others, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We joined the recordings end to end and spread the caption times evenly. The audio itself isn't in this repository; `scripts/labelled/make.py` rebuilds it.

@@ -92,3 +92,19 @@ The owner approved the deployment, the first commit and the push. Submitting the
 - **Bug found there:** pressing "Check subtitles" while the sample was loading sent the earlier files again. Fixed with a browser test, deployed, and the check passed at phone size (desktop Chrome, not a real phone).
 - After the fix: `npm test` 96 passed, `npm run test:e2e` 12 passed, simulated speech service.
 - Score 75 out of 100. Bar 90.
+
+## 27 December 2026, after the entry was sent: a first sample that was dropped
+The owner asked for a sample that shows a removed section, and a button that swaps in the matching subtitles. The first version used a new 32-second LibriSpeech clip.
+
+- **Tried on the public site, 13:37 UTC: failed.** The limit for one visitor refused the new video, because earlier checks from the same network had used that day's 4. Nothing reached AssemblyAI. The page was put back to the previous version by 13:41 UTC. The limits and their counts were not changed.
+- The owner dropped that clip and supplied a redesign. The clip was never committed.
+
+## 27 December 2026: redesign released
+The owner supplied new page files, a redrawn `Station.mp4` and subtitles from an earlier cut. The matching code did not change: comparer SHA-256 `dabfad83…`.
+
+- The redrawn film has the same audio track as the old one (MD5 `86eecc54…`), so the words AssemblyAI heard in the old film still apply. Nothing was sent to AssemblyAI.
+- Before deploying, on the public site: the old sample, then "Replace subtitles" with `Earlier-cut.srt`. "Check 00:07", "A section was removed from the video", captions 7 seconds late from there on.
+- `npm run typecheck` and `npm run build`: passed. `npm test`: 99 passed. `npm run test:e2e`: 13 passed, simulated speech service. No sideways scrolling at 1280, 412 and 360 pixels wide.
+- **Fresh browser, public site, desktop and phone size, 14:23 UTC:** "See it catch a mistake" gave "Check 00:07" in 2.8 s and 2.0 s, from saved words. "Play this part", "Try the matching subtitles" and deletion passed. No uploads and no browser errors. Desktop Chrome, not a real phone.
+- After the earlier rollback, Vercel kept the public address on the old page until the new build was promoted.
+- Not rescored. Last score 75 out of 100. Bar 90.

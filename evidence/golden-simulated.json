@@ -1,17 +1,17 @@
 {
   "speechService": "SIMULATED, proves nothing about AssemblyAI",
-  "at": "2026-12-27T13:04:57.474Z",
+  "at": "2026-12-27T14:16:15.464Z",
   "inputs": [
     "fixtures/Station.mp4",
     "fixtures/Other-cut.srt",
     "fixtures/Matching.srt"
   ],
-  "firstCheckMs": 2512,
-  "secondCheckMs": 362,
+  "firstCheckMs": 2752,
+  "secondCheckMs": 222,
   "heardAtFirstMismatch": "The green truck arrived at the north gate.",
   "playback": {
     "began": 6.53,
-    "ended": 10.738012
+    "ended": 10.717156
   },
   "videos": [
     {
@@ -23,14 +23,14 @@
   "checks": [
     {
       "active": false,
-      "finishedAt": 1798376686143,
+      "finishedAt": 1798380963260,
       "number": 1,
       "state": "done",
       "verdict": "mismatch"
     },
     {
       "active": true,
-      "finishedAt": 1798376681252,
+      "finishedAt": 1798380951608,
       "number": 2,
       "state": "done",
       "verdict": "clear"
