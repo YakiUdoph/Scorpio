@@ -13,6 +13,9 @@ export type Named = {
   offsetEnd?: number;
 };
 
+/** Captions this many in a row, and this far out, are wrong however the file got there. */
+const FAR_ROW = 3;
+const FAR_MS = 2500;
 const UNSPOKEN_WORDS = 6;
 const EXTRA_WORDS = 5;
 /** Between a section added and one removed, the smaller side must be at least this share to count. */
@@ -114,4 +117,26 @@ export function nameCauses(lines: Line[], places: (Place | null)[], found: Stret
     }
     return named;
   }
+}
+
+/**
+ * The last look before calling a file fine. Timing can go wrong in steps too small to name one by one, or while the
+ * first caption still fits, so this counts captions instead: a third of them out of time, or a few in a row far out.
+ */
+export function outOfTime(places: (Place | null)[]): Named | null {
+  const placed = places.flatMap((p, i) => (p ? [{ i, offset: p.offset }] : []));
+  const middle = (list: typeof placed) => list.map((p) => p.offset).sort((a, b) => a - b)[list.length >> 1];
+  const name = (list: typeof placed): Named => ({ cause: "timing", at: list[0].i, lines: list.map((p) => p.i), offset: middle(list) });
+
+  let row: typeof placed = [];
+  let longest = row;
+  for (const p of placed) {
+    if (inTime(p.offset)) row = [];
+    else row = row.length && Math.sign(row[0].offset) === Math.sign(p.offset) ? [...row, p] : [p];
+    if (row.length > longest.length) longest = row;
+  }
+  for (const list of [placed.filter((p) => p.offset > 0 && !inTime(p.offset)), placed.filter((p) => p.offset < 0 && !inTime(p.offset))]) {
+    if (list.length >= FAR_ROW && list.length * 3 >= placed.length) return name(list);
+  }
+  return longest.length >= FAR_ROW && Math.abs(middle(longest)) >= FAR_MS ? name(longest) : null;
 }

@@ -145,3 +145,16 @@ used for the new one (`convex/lib/sample.ts`, `convex/schema.ts`, `convex/jobs.t
 AssemblyAI hears the new film the first time someone runs the sample after release.
 Before that, two local speech models heard every word of it. 100 automated tests pass,
 with a simulated speech service.
+
+### 2026-12-27 - working tree, the sample on the public site, and an audit
+The film with people is live. AssemblyAI heard it once, on the public site, and the
+sample then answered "Check 00:07" and "A section was removed from the video" from the
+saved words. Playing the part and swapping in the matching subtitles worked too. This was
+checked by hand in Chrome from a second network.
+
+An audit moved every caption of the right files in small steps and found one real mistake:
+a whole file about 3 seconds early could be called fine, because its first caption is held
+at 00:00 and still fits. Four of those files came from the half kept aside. Scorpio now
+also counts how many captions are out of time (`outOfTime` in
+`convex/lib/match/causes.ts`). A new test fails on the old code. The 34 labelled pairs keep
+the same answers, causes and places. 101 automated tests pass.

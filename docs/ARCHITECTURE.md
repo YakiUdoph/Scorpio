@@ -133,13 +133,13 @@ Input: captions with times, and recognised words with times and a confidence. Ou
 | Section added | Captions match again later, and by then they are early |
 | Section removed | Captions are never spoken, then match again late, or run past the end of the video |
 | Different words | Clear speech over the captions, with almost no words in common |
-| Early or late | The same words at another time, by more than 2 seconds, fixed or slowly growing |
+| Early or late | The same words at another time, by more than 2 seconds, fixed or slowly growing. Or, when nothing else was found, a third of the captions out of time, or three in a row by 2.5 seconds |
 | Different video | No group anywhere, at least 12 caption words against 10 spoken ones with at most a quarter in common, and most of the captions contradicted |
 | Needs a listen | Silence, speech recognised with under 50% confidence, a half match, or too few words for any of the above |
 
 **How much proof "different words" needs depends on where it is.** At an open end: 6 caption words, 5 spoken words and at most 25% in common. Between captions that match on both sides, a loose paraphrase is likelier than another edit, so it takes 9, 7 and 15%.
 
-**Known blind spots, on purpose:** one wrong word inside a caption that otherwise matches; drift under about two seconds, which is normal in hand-timed captions; and speech under eight seconds with no caption.
+**Known blind spots, on purpose:** one wrong word inside a caption that otherwise matches; drift under about two seconds, which is normal in hand-timed captions; two neighbouring captions in the wrong order; and speech under eight seconds with no caption, so one or two missing captions aren't reported. The page always says how many captions matched.
 
 **Speed.** The largest input allowed (1,500 captions against 10 minutes of dense speech) has to finish within 2 seconds, or 6 if the speech is very repetitive, and an automated test fails if it doesn't. A check is given 90 seconds before it counts as stuck.
 

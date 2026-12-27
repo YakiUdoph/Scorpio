@@ -47,7 +47,7 @@ What it doesn't show:
 
 1. The scoring rules were written before any result was seen ([`score.ts`](../scripts/labelled/score.ts)).
 2. The recordings were split in two. Tuning used one half only.
-3. The matching code was frozen on 24 December, before the other half was first scored, and hasn't changed since. Its SHA-256 starts `dabfad83` and is in every labelled result file.
+3. The matching code was frozen on 24 December, before the other half was first scored. Its SHA-256 starts `dabfad83` and is in every labelled result file. One rule was added on 27 December, after the scoring ([why](#what-failed-and-what-changed)). The new code, `b7eb4998`, compared the same saved words again and gave the same 34 answers, causes and places. That rule was found and checked on eight right files, four of them from the half kept aside, so for the new code that half is no longer unseen. The table below is the frozen code's result.
 4. AssemblyAI heard each recording once, on 27 December. The result was scored once.
 
 | Speech heard by | Half | Wrong files caught | Missed | Right files passed | False alarms | Unsure |
@@ -81,7 +81,7 @@ All 18 caught files got the right cause and no extra findings. The place, the ti
 - The tuning used Whisper's words, so AssemblyAI's words were new to the code, but the recordings in the tuning half were not.
 - This run used AssemblyAI's US server. We haven't repeated it on the EU server.
 
-**Recompute it:** `npm run labelled -- assemblyai all` compares the 34 pairs again with the words AssemblyAI heard. It needs no key and sends nothing. `tests/labelled.test.ts` fails if the results or the frozen code differ from the published file.
+**Recompute it:** `npm run labelled -- assemblyai all` compares the 34 pairs again with the words AssemblyAI heard. It needs no key and sends nothing. `tests/labelled.test.ts` fails if any answer, cause or place differs from the published file.
 
 ## Speed and cost
 
@@ -102,7 +102,7 @@ Each is a single measurement, not an average.
 
 ## Automated tests
 
-100 tests run with `npm test`. 13 more run in Chrome with `npm run test:e2e`. All of them use a simulated speech service or recorded words.
+101 tests run with `npm test`. 13 more run in Chrome with `npm run test:e2e`. All of them use a simulated speech service or recorded words.
 
 | File | Covers |
 |---|---|
@@ -116,7 +116,8 @@ Each is a single measurement, not an average.
 
 ## What failed, and what changed
 
-- **Captions 3 seconds late were called matching.** The comparison now measures when each caption's words are spoken. Shifts of 2.5 seconds or more are caught. 1.5 seconds or less is tolerated on purpose.
+- **Captions 3 seconds late were called matching.** The comparison now measures when each caption's words are spoken, and about two seconds either way is tolerated on purpose.
+- **A whole file about 3 seconds early could still be called fine.** Moving captions earlier leaves the first one held at 00:00, where it can still fit, and the step after it was too small to be named. Found on 27 December, after the scoring, by moving every right file in small steps. Scorpio now also counts captions: a third of them out of time, or three in a row by 2.5 seconds, is a mismatch. With AssemblyAI's words, the eight right files moved by 2.2 to 6 seconds either way are now all caught, and the new rule added no false alarm in 8,000 loosely timed variations of them (each caption up to 0.8 seconds off, the file up to 1 second off). 19 of those were already flagged by the older rules.
 - **A paraphrase raised a false alarm, and a slow frame-rate slip was missed,** in the first run on the tuning half. Both rules were changed before the other half was opened.
 - **A section replaced in the middle was called fine,** and very repetitive speech took 7 seconds to compare. Both are fixed and tested.
 - **A failed job could be mistaken for a new one,** because a stored video keeps its address between tries. Failed jobs are now ignored.

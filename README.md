@@ -51,7 +51,7 @@ One cause, the time the subtitles stop matching, and the time they match again.
 
 ## How well it works
 
-We made 34 pairs with a known answer from 14 short recordings (12.8 minutes). AssemblyAI heard every recording. Half the pairs were kept aside while the matching was tuned. Then the code was frozen, and AssemblyAI's words were scored once.
+We made 34 pairs with a known answer from 14 short recordings (12.8 minutes). AssemblyAI heard every recording. Half the pairs were kept aside while the matching was tuned. Then the code was frozen, and AssemblyAI's words were scored once. One rule was added after that, and all 34 answers stayed the same ([why](docs/EVIDENCE.md#what-failed-and-what-changed)).
 
 | Pairs | Wrong subtitles caught | Missed | Right subtitles passed | False alarms | Unsure |
 |---|---|---|---|---|---|
@@ -74,7 +74,7 @@ npm ci
 npm run verify
 ```
 
-It checks the types, runs 100 automated tests, and compares all 34 pairs again using the words AssemblyAI heard. One of the tests fails if the table above no longer comes from this code.
+It checks the types, runs 101 automated tests, and compares all 34 pairs again using the words AssemblyAI heard. One of the tests fails if this code no longer gives the table above.
 
 ## How it works
 
@@ -146,14 +146,14 @@ Convex has to run in the cloud, because AssemblyAI opens the video from its Conv
 
 | Command | What it does |
 |---|---|
-| `npm run verify` | Types, 100 automated tests and the 34 labelled pairs. No keys needed |
+| `npm run verify` | Types, 101 automated tests and the 34 labelled pairs. No keys needed |
 | `npm run test:e2e` | 13 tests of the whole screen in Chrome, with a simulated speech service (needs `ffmpeg`) |
 | `npm run test:live` | The main path in Chrome with **real AssemblyAI**. Uses one 16-second transcription |
 
 ## Limits
 
 - English speech, MP4 with H.264 video, up to 50 MB and 10 minutes. SRT saved as UTF-8.
-- One wrong word in a caption that otherwise matches is not reported, and neither is drift under about two seconds.
+- Not reported: one wrong word in a caption that otherwise matches, drift under about two seconds, two neighbouring captions in the wrong order, and one or two missing captions.
 - "No mismatch found" covers only the speech that was recognised.
 - The public site allows 4 new videos a day for each visitor, and 20 videos or 100 MB a day for everyone. The sample keeps working after that, and new subtitles for the same video don't count.
 - Not tested yet: independent editors, a real phone, Safari, Firefox and a screen reader.

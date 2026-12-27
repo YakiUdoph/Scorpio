@@ -1,5 +1,5 @@
 import { align } from "./match/align";
-import { nameCauses } from "./match/causes";
+import { nameCauses, outOfTime } from "./match/causes";
 import { firstAt } from "./match/evidence";
 import { inTime, stretches } from "./match/stretches";
 import { MIN_CONFIDENCE, type Comparison, type Finding, type Line, type Word } from "./match/types";
@@ -53,7 +53,10 @@ export function compare(cues: Cue[], words: Word[], durationMs: number): Compari
     timings = [];
   }
 
-  const findings: Finding[] = nameCauses(lines, places, found, timings, heard, durationMs).map((n) => {
+  const named = nameCauses(lines, places, found, timings, heard, durationMs);
+  const late = named.some((n) => n.cause !== "listen") ? null : outOfTime(places);
+  if (late) named.push(late);
+  const findings: Finding[] = named.map((n) => {
     const { cue } = lines[n.at];
     const { cause, resumes, offset, offsetEnd } = n;
     return {

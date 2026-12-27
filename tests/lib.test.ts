@@ -257,6 +257,21 @@ describe("naming the cause", () => {
     expect(r.findings[0].cause).toBe("timing");
     near(r.findings[0].offsetEnd, at(59) * 0.0427, 1500);
   });
+  test("captions out of time are caught when the first one still fits, or the timing went wrong in small steps", () => {
+    const words = say(STORY).map((w) => ({ ...w, s: w.s + 2000, e: w.e + 2000 }));
+    const early = (by: (i: number) => number) =>
+      STORY.map((t, i) => cue(i + 1, Math.max(0, at(i) + 2000 - by(i)), at(i) + 5000 - by(i), t));
+    // Moving a whole file earlier leaves its first caption held at 00:00, where it can still pass for being in time.
+    const held = compare(early(() => 3500), words, 60_000);
+    expect(held).toMatchObject({ verdict: "mismatch", findings: [{ cause: "timing" }] });
+    near(held.findings[0].offset, 3500);
+    expect(held.findings).toHaveLength(1);
+    // Each step is under two seconds, but together they aren't.
+    const steps = compare(early((i) => (i < 6 ? 1500 : 3100)), words, 60_000);
+    expect(steps).toMatchObject({ verdict: "mismatch", findings: [{ cause: "timing", cueIds: [7, 8, 9, 10, 11, 12] }] });
+    // Hand-timed captions wander. That stays fine.
+    expect(compare(early((i) => 900 + (i % 3) * 400 - 400), words, 60_000).verdict).toBe("clear");
+  });
   test("a different video is named once", () => {
     expect(compare(caps([...EXTRA, ...EXTRA]), say(STORY), at(12)).findings).toMatchObject([{ cause: "different", start: 0 }]);
   });
