@@ -14,3 +14,5 @@ next-env.d.ts
 evidence/raw/
 __pycache__/
 .vercel/
+.vitest/
+CLAUDE.local.md

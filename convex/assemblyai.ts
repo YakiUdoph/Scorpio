@@ -7,9 +7,12 @@ import { isLocalAddress } from "./lib/address";
 import { MAX_VIDEO_MS, MAX_WORDS } from "./lib/limits";
 import { mp4Problem, readRemoteMp4 } from "./lib/mp4";
 
-// AssemblyAI pre-recorded API: https://www.assemblyai.com/docs/api-reference/transcripts/submit
-// The Authorization header is the raw key. AssemblyAI opens the video from its Convex file address,
-// so the video never passes through this action. POST /v2/transcript is billable; GET is free.
+// AssemblyAI turns a video's speech into timed words. Everything Scorpio asks of it is in this file:
+//   transcribe  look for an earlier job (free), then send the video's address once (billable)
+//   poll        fetch the timed words when the job is done
+//   erase       delete AssemblyAI's copy once Scorpio has the words
+// Pre-recorded API: https://www.assemblyai.com/docs/api-reference/transcripts/submit
+// It opens the video from its Convex file address, so the video never passes through this action.
 // Every request goes to the EU server. AssemblyAI doesn't train its models on files sent there.
 const EU_SERVER = "https://api.eu.assemblyai.com";
 const MODEL = "assemblyai-stt-3-7";
@@ -57,6 +60,14 @@ async function findJob(audioUrl: string): Promise<Lookup> {
   return { id: body.transcripts.find((t) => t.audio_url === audioUrl && t.status !== "error")?.id ?? null };
 }
 
+/** The one billable request. The Authorization header, added in call(), is the raw key. */
+const submit = (audioUrl: string) =>
+  call("/v2/transcript", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ audio_url: audioUrl, speech_models: [MODEL], language_code: "en", disfluencies: false }),
+  });
+
 export const transcribe = internalAction({
   args: { mediaId: v.id("media") },
   handler: async (ctx, { mediaId }): Promise<void> => {
@@ -99,11 +110,7 @@ export const transcribe = internalAction({
     for (let i = 0; ; i++) {
       const current = await ctx.runMutation(internal.jobs.beforeSubmit, { mediaId, durationMs });
       if (!current) return;
-      const res = await call("/v2/transcript", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ audio_url: audioUrl, speech_models: [MODEL], language_code: "en", disfluencies: false }),
-      });
+      const res = await submit(audioUrl);
       if (res?.ok) {
         const body = (await res.json().catch(() => null)) as { id?: unknown } | null;
         if (typeof body?.id === "string") return await adopt(body.id);

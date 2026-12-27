@@ -105,7 +105,7 @@ export const check = mutation({
           reviewId: review._id, storageId, sha256: file.sha256, fileName: cleanName(args.video.name),
           state: "queued", attempt: 0, submissions: 0,
         });
-        await ctx.scheduler.runAfter(0, internal.provider.transcribe, { mediaId });
+        await ctx.scheduler.runAfter(0, internal.assemblyai.transcribe, { mediaId });
         media = await ctx.db.get("media", mediaId);
       }
     } else if (review.activeRevisionId) {
@@ -175,7 +175,7 @@ export const retry = mutation({
       const file = media.storageId && (await ctx.db.system.get("_storage", media.storageId));
       if (!(await mayTranscribe(ctx, review._id, file ? file.size : 0))) return no(FULL);
       await ctx.db.patch("media", media._id, { state: "queued", error: undefined });
-      await ctx.scheduler.runAfter(0, internal.provider.transcribe, { mediaId: media._id });
+      await ctx.scheduler.runAfter(0, internal.assemblyai.transcribe, { mediaId: media._id });
     } else if (media.state === "completed" && revision.state === "failed") {
       await ctx.db.patch("revisions", revision._id, { state: "checking" });
       await ctx.scheduler.runAfter(0, internal.jobs.startCheck, { revisionId: revision._id });

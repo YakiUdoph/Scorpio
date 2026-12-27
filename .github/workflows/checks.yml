@@ -1,0 +1,22 @@
+# Runs on every push. Needs no keys: the speech in the labelled test is what AssemblyAI heard on 27 December 2026.
+name: Checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_CONVEX_URL: http://127.0.0.1:3210

@@ -1,9 +1,13 @@
-# Scorpio working agreement
-Applies to Claude Code, Codex and anyone changing this project. Before changing application code, read this file, PRD.md, ARCHITECTURE.md, DESIGN.md, RULES.md, TASKS.md and PROGRESS.md, plus the entire private/Serial_Hackathon_Winner_Playbook_Expanded_2026.pdf. If PDF reading is unavailable, use a local PDF reader or pdftotext. The seven documents supplement the complete playbook. Official event rules and security constraints take precedence. Preserve user work. Re-read affected sections when scope or evidence changes.
+# Working on Scorpio
 
-Start from the foundation milestone. Score using the playbook rubric with cited evidence and explicit unknowns. Use the owner's minimum 90/100 for a full build and 95/100 as a target, never an invented result. If evidence is weak, run the smallest useful test or record the actual blocker. No feature coding before the seven documents exist. Keep paired implementation and verification steps small. Read official current docs before using provider APIs, record versions actually installed and check the normal browser workflow. Do not hardcode the example filename, transcript, timestamp or result.
+For anyone changing this project, including coding agents. Read [README.md](README.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first, and [docs/DESIGN.md](docs/DESIGN.md) before changing the page.
 
-Update TASKS and PROGRESS after each meaningful step. Record test inputs, commands, observed outcomes and outstanding risks with redacted evidence. Keep the public hackathon.md factual from day one. Write all user-visible copy according to DESIGN.md. No backdating, fake users, fake benchmarks, speculative testimonials, fake integration or claims of sponsor approval. Never publish private playbook, source media or private logs.
+- **Run `npm run verify` before every commit,** and `npm run test:e2e` after changing the page or `convex/`.
+- **The matching code is frozen** (`convex/lib/compare.ts`, `convex/lib/text.ts`, `convex/lib/match/`). The published accuracy belongs to exactly this code. Changing it means running the labelled test again and publishing the new numbers, whatever they are.
+- **Say what was real.** Call a test simulated unless AssemblyAI answered. Keep failures and untested areas in `docs/EVIDENCE.md`.
+- **Never hardcode an answer** for the sample or the test files.
+- **Keep secrets out of Git.** The AssemblyAI key lives only in Convex's environment variables.
+- **Keep `hackathon.md` factual** and based on what is in the repository.
 
 <!-- BEGIN:convex-agent-rules -->
 

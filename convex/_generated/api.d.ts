@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as assemblyai from "../assemblyai.js";
 import type * as crons from "../crons.js";
 import type * as jobs from "../jobs.js";
 import type * as lib_access from "../lib/access.js";
@@ -25,7 +26,6 @@ import type * as lib_sample from "../lib/sample.js";
 import type * as lib_srt from "../lib/srt.js";
 import type * as lib_text from "../lib/text.js";
 import type * as lib_usage from "../lib/usage.js";
-import type * as provider from "../provider.js";
 import type * as reviews from "../reviews.js";
 
 import type {
@@ -35,6 +35,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  assemblyai: typeof assemblyai;
   crons: typeof crons;
   jobs: typeof jobs;
   "lib/access": typeof lib_access;
@@ -52,7 +53,6 @@ declare const fullApi: ApiFromModules<{
   "lib/srt": typeof lib_srt;
   "lib/text": typeof lib_text;
   "lib/usage": typeof lib_usage;
-  provider: typeof provider;
   reviews: typeof reviews;
 }>;
 

@@ -99,7 +99,7 @@ try {
   if (live) {
     // AssemblyAI has to open the video from its Convex address, so a deployment on this computer can't work.
     if (!readUrl() || /\/\/(127\.|localhost)/.test(readUrl())) {
-      console.error("\nLIVE TEST NOT RUN: this project uses a Convex deployment on this computer, and AssemblyAI can't open a video there.\nMove to a free Convex cloud development deployment first. README.md, \"How to test\", has the steps.\n");
+      console.error("\nLIVE TEST NOT RUN: this project uses a Convex deployment on this computer, and AssemblyAI can't open a video there.\nMove to a free Convex cloud development deployment first. README.md, \"Run your own copy\", has the steps.\n");
       process.exit(2);
     }
     convex("dev", "--once", "--typecheck", "disable");

@@ -55,7 +55,7 @@ export const submitted = internalMutation({
 async function poll(ctx: MutationCtx, mediaId: Id<"media">) {
   const pollUntil = Date.now() + POLL_FOR_MS;
   await ctx.db.patch("media", mediaId, { state: "processing", error: undefined, pollUntil });
-  await ctx.scheduler.runAfter(1500, internal.provider.poll, { mediaId, tries: 0 });
+  await ctx.scheduler.runAfter(1500, internal.assemblyai.poll, { mediaId, tries: 0 });
   await ctx.scheduler.runAfter(POLL_FOR_MS + 60_000, internal.jobs.pollStalled, { mediaId, pollUntil });
 }
 
@@ -84,7 +84,7 @@ export const pollAgain = internalMutation({
       await ctx.db.patch("media", mediaId, { state: "failed", error: { message: SLOW, canRetry: true } });
       return;
     }
-    await ctx.scheduler.runAfter(delayMs, internal.provider.poll, { mediaId, tries });
+    await ctx.scheduler.runAfter(delayMs, internal.assemblyai.poll, { mediaId, tries });
   },
 });
 
@@ -243,7 +243,7 @@ export const purge = internalMutation({
 
 async function eraseLater(ctx: MutationCtx, providerJobId: string) {
   const erasureId = await ctx.db.insert("erasures", { providerJobId, attempts: 0 });
-  await ctx.scheduler.runAfter(0, internal.provider.erase, { erasureId, providerJobId });
+  await ctx.scheduler.runAfter(0, internal.assemblyai.erase, { erasureId, providerJobId });
 }
 
 const ERASE_TRIES = 8;
@@ -256,7 +256,7 @@ export const erased = internalMutation({
     const attempts = row.attempts + 1;
     await ctx.db.patch("erasures", erasureId, { attempts });
     if (attempts < ERASE_TRIES) {
-      await ctx.scheduler.runAfter(15_000 * 3 ** (attempts - 1), internal.provider.erase, {
+      await ctx.scheduler.runAfter(15_000 * 3 ** (attempts - 1), internal.assemblyai.erase, {
         erasureId, providerJobId: row.providerJobId,
       });
     } else {
