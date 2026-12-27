@@ -13,7 +13,7 @@
 - **Auth:** none (no accounts: each check opens only with the 256-bit secret in its private link)
 - **AI models:** assemblyai-stt-3-7
 - **Started:** 2026-12-24T13:48:30Z
-- **Last updated:** 2026-12-27T14:51:00Z
+- **Last updated:** 2026-12-27T15:18:00Z
 
 ## Partner evidence
 
@@ -126,3 +126,10 @@ accuracy table and fails if the results or that code change (`tests/labelled.tes
 100 automated tests pass, with a simulated speech service. `npm run verify` runs them
 with the 34 labelled pairs, and GitHub runs the same on every push
 (`.github/workflows/checks.yml`).
+
+### 2026-12-27 - working tree, front page fit
+On common laptop window sizes the "North gate" sign and the truck ran into the
+headline. The scene is now sized by the height of the window, short windows get a
+slightly smaller scene, and the gate fades out before it reaches the words
+(`app/globals.css`, `app/scene.tsx`). Measured through the whole loop at eight window
+sizes from 1280 x 593 to 2560 x 1300: the sign no longer touches any text.

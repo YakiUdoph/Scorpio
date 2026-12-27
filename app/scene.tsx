@@ -35,10 +35,10 @@ export function Scene({ busy, onDemo, onOwn }: { busy: string | null; onDemo: ()
     <header className="hero" data-paused={paused || undefined}>
       <div className="stage" aria-hidden="true">
         <div className="rings">{RINGS.map((d, i) => <i key={d} style={{ ["--size" as string]: d, ["--i" as string]: RINGS.length - i }} />)}</div>
-        <svg className="hills far" viewBox="0 0 3840 300" preserveAspectRatio="none"><path fill="#8f5ef2" d="M0 300V190L220 90 430 180 700 40 960 190 1180 90 1390 180 1660 40 1920 190 2140 90 2350 180 2620 40 2880 190 3100 90 3310 180 3580 40 3840 190V300Z" /></svg>
-        <svg className="hills near" viewBox="0 0 3840 200" preserveAspectRatio="none"><path fill="#6a34dd" d="M0 200V120L340 30 640 130 1010 20 1420 140 1700 60 1920 120 2260 30 2560 130 2930 20 3340 140 3620 60 3840 120V200Z" /></svg>
+        <svg className="hills far" viewBox="0 0 7680 300" preserveAspectRatio="none" fill="#8f5ef2">{[0, 3840].map((x) => <path key={x} transform={`translate(${x} 0)`} d="M0 300V190L220 90 430 180 700 40 960 190 1180 90 1390 180 1660 40 1920 190 2140 90 2350 180 2620 40 2880 190 3100 90 3310 180 3580 40 3840 190V300Z" />)}</svg>
+        <svg className="hills near" viewBox="0 0 7680 200" preserveAspectRatio="none" fill="#6a34dd">{[0, 3840].map((x) => <path key={x} transform={`translate(${x} 0)`} d="M0 200V120L340 30 640 130 1010 20 1420 140 1700 60 1920 120 2260 30 2560 130 2930 20 3340 140 3620 60 3840 120V200Z" />)}</svg>
         <div className="road" />
-        <svg className="dashes" viewBox="0 0 5760 12" preserveAspectRatio="none"><path d="M0 6H5760" stroke="#7441e8" strokeWidth="12" strokeDasharray="140 100" /></svg>
+        <svg className="dashes" viewBox="0 0 7680 12" preserveAspectRatio="none"><path d="M0 6H7680" stroke="#7441e8" strokeWidth="12" strokeDasharray="140 100" /></svg>
         <div className="gate">
           <svg viewBox="0 0 440 400">
             <path fill="#0f0624" d="M60 60H100V400H60ZM340 60H380V400H340ZM20 0H420V96H20Z" /><path fill="#fffdf7" d="M34 14H406V82H34Z" />

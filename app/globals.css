@@ -19,12 +19,12 @@ i, em { font-style: normal; }
 
 /* ---------- The front page: one scene, 13 seconds, on a loop ---------- */
 .hero {
-  --T: 13s; --h: calc(100svh - 4rem); --u: max(100vw / 1920, var(--h) / 1080); --focus: 960;
+  --T: 13s; --h: calc(100svh - 4rem); --u: calc(var(--h) / 1080); --lift: 0rem; --focus: 960;
   position: relative; height: var(--h); min-height: 38rem; overflow: hidden; background: var(--iris);
 }
 .stage { position: absolute; left: calc(50% - var(--focus) * var(--u)); bottom: 0; width: calc(1920 * var(--u)); height: calc(1080 * var(--u)); }
 .stage > *, .stage i { position: absolute; }
-.rings { left: calc(1330 * var(--u)); bottom: calc(270 * var(--u)); }
+.rings { left: calc(1330 * var(--u)); bottom: calc(270 * var(--u) + var(--lift)); }
 .rings i {
   width: calc(var(--size) * var(--u)); aspect-ratio: 1; left: calc(var(--size) * var(--u) / -2); bottom: calc(var(--size) * var(--u) / -2); border-radius: 50%;
   animation: dawn 1.5s var(--glide) calc(var(--i) * 70ms) backwards, breathe 5s ease-in-out calc(1.8s + var(--i) * .28s) infinite;
@@ -33,23 +33,25 @@ i, em { font-style: normal; }
 .rings i:nth-child(4) { background: #dac7ff; } .rings i:nth-child(5) { background: var(--mist); } .rings i:nth-child(6) { background: #f1e8ff; } .rings i:nth-child(7) { background: #fff; }
 @keyframes dawn { from { transform: scale(0); } }
 @keyframes breathe { 50% { transform: scale(1.055); } }
-.hills { left: 0; width: calc(3840 * var(--u)); bottom: calc(268 * var(--u)); }
+.hills { left: calc(-840 * var(--u)); width: calc(7680 * var(--u)); bottom: calc(268 * var(--u) + var(--lift)); }
 .far { height: calc(250 * var(--u)); --d: -960; }
 .near { height: calc(140 * var(--u)); --d: -1920; }
-.far { width: calc(3840 * var(--u)); }
-.road { inset: auto -50vw 0; height: calc(270 * var(--u)); background: var(--night); border-top: calc(9 * var(--u)) solid var(--plum); }
-.dashes { left: 0; bottom: calc(150 * var(--u)); width: calc(5760 * var(--u)); height: calc(11 * var(--u)); --d: -3840; }
-.gate { left: calc(3310 * var(--u)); bottom: calc(255 * var(--u)); width: calc(440 * var(--u)); --d: -3840; }
+.road { inset: auto -50vw 0; height: calc(270 * var(--u) + var(--lift)); background: var(--night); border-top: calc(9 * var(--u)) solid var(--plum); }
+.dashes { left: calc(-840 * var(--u)); bottom: calc(150 * var(--u) + var(--lift)); width: calc(7680 * var(--u)); height: calc(11 * var(--u)); --d: -3840; }
+.gate { left: calc(3310 * var(--u)); bottom: calc(255 * var(--u) + var(--lift)); width: calc(440 * var(--u)); --d: -3840; }
 .gate svg { display: block; width: 100%; }
 .gate b { position: absolute; top: 0; left: 0; right: 0; line-height: calc(96 * var(--u)); text-align: center; font-family: var(--display); font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; font-size: calc(52 * var(--u)); }
 .barrier { transform-origin: 360px 330px; animation: lift var(--T) infinite; }
-.truck { left: calc(700 * var(--u)); bottom: calc(172 * var(--u)); width: calc(900 * var(--u)); animation: arrive 1.7s var(--glide) .25s backwards; }
+.truck { left: calc(700 * var(--u)); bottom: calc(172 * var(--u) + var(--lift)); width: calc(900 * var(--u)); animation: arrive 1.7s var(--glide) .25s backwards; }
 .truck-art { display: block; width: 100%; overflow: visible; }
 .load { animation: bob .42s ease-in-out infinite alternate; }
 .spin { animation: spin var(--T) infinite; }
 .puffs circle { transform-box: fill-box; transform-origin: center; animation: puff 1.3s ease-out infinite; }
 .puffs circle:nth-child(2) { animation-delay: .43s; } .puffs circle:nth-child(3) { animation-delay: .86s; }
 .far, .near, .dashes, .gate { animation: drive var(--T) infinite; }
+/* Once the truck has passed the gate it fades out behind it, so it never crosses the words on the left. */
+.gate { animation: drive var(--T) infinite, passed var(--T) infinite; }
+@keyframes passed { 0%, 74% { opacity: 1; } 78%, 99.9% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes arrive { from { transform: translateX(-140%); } }
 @keyframes bob { to { transform: translateY(-4px); } }
 @keyframes puff { from { transform: scale(.3); opacity: .9; } to { transform: translate(-90px, -46px) scale(2); opacity: 0; } }
@@ -266,6 +268,11 @@ button:disabled, .file:has(:disabled) span { background: var(--lilac); border-co
   .hero h1 span:first-child { font-stretch: 78%; } .hero h1 span:last-child { font-stretch: 77%; }
   .pitch { width: auto; max-width: 30rem; }
   .burn { font-size: min(4.35vw, 1.9rem); }
+}
+/* Short laptop windows: a slightly smaller scene, lifted so the caption sits under the wheels. */
+@media (max-height: 860px) and (min-width: 861px) and (min-aspect-ratio: 1/1) {
+  .hero { --u: calc(var(--h) / 1230); --lift: 2.25rem; }
+  .burn { font-size: min(2.5vw, 4.4svh); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
