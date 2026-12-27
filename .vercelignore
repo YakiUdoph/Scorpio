@@ -1,0 +1,10 @@
+# Only what the site needs is uploaded. Everything else, including private/ and .env files, stays here.
+/*
+!app
+!convex
+!public
+!package.json
+!package-lock.json
+!next.config.ts
+!tsconfig.json
+!vercel.json

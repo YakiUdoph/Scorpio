@@ -1,0 +1,9 @@
+{
+  "speechService": "real AssemblyAI endpoint, deliberately invalid key",
+  "at": "2026-12-24T18:17:43.001Z",
+  "ms": 4138,
+  "step": "failed",
+  "message": "The speech service refused Scorpio’s sign-in. The site owner needs to fix this.",
+  "result": null,
+  "transcriptionRequests": 0
+}

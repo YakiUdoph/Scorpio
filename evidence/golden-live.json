@@ -1,0 +1,40 @@
+{
+  "speechService": "real AssemblyAI",
+  "at": "2026-12-27T12:18:32.304Z",
+  "inputs": [
+    "fixtures/Station.mp4",
+    "fixtures/Other-cut.srt",
+    "fixtures/Matching.srt"
+  ],
+  "firstCheckMs": 11923,
+  "secondCheckMs": 1775,
+  "heardAtFirstMismatch": "The green truck arrived at the north gate.",
+  "playback": {
+    "began": 6.93139,
+    "ended": 10.749143
+  },
+  "videos": [
+    {
+      "model": "assemblyai-stt-3-7",
+      "state": "completed",
+      "transcriptionRequests": 1
+    }
+  ],
+  "checks": [
+    {
+      "active": false,
+      "finishedAt": 1798373888626,
+      "number": 1,
+      "state": "done",
+      "verdict": "mismatch"
+    },
+    {
+      "active": true,
+      "finishedAt": 1798373872753,
+      "number": 2,
+      "state": "done",
+      "verdict": "clear"
+    }
+  ],
+  "providerCopyDeleted": true
+}

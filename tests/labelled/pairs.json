@@ -1,0 +1,4008 @@
+{
+ "recordings": {
+  "t-human-1": {
+   "speech": "human",
+   "group": "tuning",
+   "about": "LibriSpeech dev-clean-2, speaker 7976, chapter 110523",
+   "durationMs": 65535
+  },
+  "t-human-2": {
+   "speech": "human",
+   "group": "tuning",
+   "about": "LibriSpeech dev-clean-2, speaker 5338, chapter 284437",
+   "durationMs": 62095
+  },
+  "t-human-3": {
+   "speech": "human",
+   "group": "tuning",
+   "about": "LibriSpeech dev-clean-2, speaker 1272, chapter 135031",
+   "durationMs": 102790
+  },
+  "t-synthetic-1": {
+   "speech": "synthetic",
+   "group": "tuning",
+   "about": "original script, FFmpeg flite voice slt",
+   "durationMs": 52480
+  },
+  "t-synthetic-2": {
+   "speech": "synthetic",
+   "group": "tuning",
+   "about": "original script, FFmpeg flite voice rms",
+   "durationMs": 48990
+  },
+  "t-synthetic-noisy": {
+   "speech": "synthetic",
+   "group": "tuning",
+   "about": "original script with loud hiss, FFmpeg flite voice awb",
+   "durationMs": 30440
+  },
+  "t-music": {
+   "speech": "none",
+   "group": "tuning",
+   "about": "generated chord, no speech",
+   "durationMs": 20000
+  },
+  "u-human-1": {
+   "speech": "human",
+   "group": "unseen",
+   "about": "LibriSpeech dev-clean-2, speaker 3000, chapter 15664",
+   "durationMs": 72775
+  },
+  "u-human-2": {
+   "speech": "human",
+   "group": "unseen",
+   "about": "LibriSpeech dev-clean-2, speaker 1988, chapter 147956",
+   "durationMs": 62590
+  },
+  "u-human-3": {
+   "speech": "human",
+   "group": "unseen",
+   "about": "LibriSpeech dev-clean-2, speaker 2035, chapter 147961",
+   "durationMs": 103955
+  },
+  "u-synthetic-1": {
+   "speech": "synthetic",
+   "group": "unseen",
+   "about": "original script, FFmpeg flite voice rms",
+   "durationMs": 54335
+  },
+  "u-synthetic-2": {
+   "speech": "synthetic",
+   "group": "unseen",
+   "about": "original script, FFmpeg flite voice awb",
+   "durationMs": 45105
+  },
+  "u-synthetic-noisy": {
+   "speech": "synthetic",
+   "group": "unseen",
+   "about": "original script with loud hiss, FFmpeg flite voice slt",
+   "durationMs": 29360
+  },
+  "u-music": {
+   "speech": "none",
+   "group": "unseen",
+   "about": "generated chord, no speech",
+   "durationMs": 20000
+  }
+ },
+ "pairs": [
+  {
+   "id": "t-human-1/own captions",
+   "group": "tuning",
+   "recording": "t-human-1",
+   "what": "own captions",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3155,
+     "text": "He had little enough to break or bite and"
+    },
+    {
+     "id": 2,
+     "start": 3155,
+     "end": 6239,
+     "text": "once when there was a great famine in the land"
+    },
+    {
+     "id": 3,
+     "start": 6239,
+     "end": 9650,
+     "text": "he could hardly procure even his daily bread and as"
+    },
+    {
+     "id": 4,
+     "start": 9650,
+     "end": 12733,
+     "text": "he lay thinking in his bed one night he sighed"
+    },
+    {
+     "id": 5,
+     "start": 12733,
+     "end": 15620,
+     "text": "and said to his wife what will become of us"
+    },
+    {
+     "id": 6,
+     "start": 15920,
+     "end": 18218,
+     "text": "How can we feed our children when we"
+    },
+    {
+     "id": 7,
+     "start": 18218,
+     "end": 20640,
+     "text": "have no more than we can eat ourselves"
+    },
+    {
+     "id": 8,
+     "start": 20940,
+     "end": 23313,
+     "text": "Oh you simpleton said she then we"
+    },
+    {
+     "id": 9,
+     "start": 23313,
+     "end": 25547,
+     "text": "must all four die of hunger you"
+    },
+    {
+     "id": 10,
+     "start": 25547,
+     "end": 28060,
+     "text": "had better plane the coffins for us"
+    },
+    {
+     "id": 11,
+     "start": 28360,
+     "end": 31376,
+     "text": "But she left him no peace till he consented"
+    },
+    {
+     "id": 12,
+     "start": 31376,
+     "end": 34460,
+     "text": "saying ah but i shall miss the poor children"
+    },
+    {
+     "id": 13,
+     "start": 34760,
+     "end": 37268,
+     "text": "And as soon as their parents had gone"
+    },
+    {
+     "id": 14,
+     "start": 37268,
+     "end": 39248,
+     "text": "to sleep he got up put on his"
+    },
+    {
+     "id": 15,
+     "start": 39248,
+     "end": 42020,
+     "text": "coat and unbarring the back door went out"
+    },
+    {
+     "id": 16,
+     "start": 42320,
+     "end": 44941,
+     "text": "Ah father said hansel i am looking at"
+    },
+    {
+     "id": 17,
+     "start": 44941,
+     "end": 47563,
+     "text": "my white cat sitting upon the roof of"
+    },
+    {
+     "id": 18,
+     "start": 47563,
+     "end": 50115,
+     "text": "the house and trying to say good bye"
+    },
+    {
+     "id": 19,
+     "start": 50415,
+     "end": 52978,
+     "text": "But in reality hansel was not looking at"
+    },
+    {
+     "id": 20,
+     "start": 52978,
+     "end": 55667,
+     "text": "a cat but every time he stopped he dropped"
+    },
+    {
+     "id": 21,
+     "start": 55667,
+     "end": 58230,
+     "text": "a pebble out of his pocket upon the path"
+    },
+    {
+     "id": 22,
+     "start": 58530,
+     "end": 61787,
+     "text": "But her husband felt heavy at heart and thought it"
+    },
+    {
+     "id": 23,
+     "start": 61787,
+     "end": 65235,
+     "text": "were better to share the last crust with the children"
+    }
+   ]
+  },
+  {
+   "id": "t-human-1/section added",
+   "group": "tuning",
+   "recording": "t-human-1",
+   "what": "section added",
+   "truth": "added",
+   "stops": 31376,
+   "resumes": 42320,
+   "offset": 10944,
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3155,
+     "text": "He had little enough to break or bite and"
+    },
+    {
+     "id": 2,
+     "start": 3155,
+     "end": 6239,
+     "text": "once when there was a great famine in the land"
+    },
+    {
+     "id": 3,
+     "start": 6239,
+     "end": 9650,
+     "text": "he could hardly procure even his daily bread and as"
+    },
+    {
+     "id": 4,
+     "start": 9650,
+     "end": 12733,
+     "text": "he lay thinking in his bed one night he sighed"
+    },
+    {
+     "id": 5,
+     "start": 12733,
+     "end": 15620,
+     "text": "and said to his wife what will become of us"
+    },
+    {
+     "id": 6,
+     "start": 15920,
+     "end": 18218,
+     "text": "How can we feed our children when we"
+    },
+    {
+     "id": 7,
+     "start": 18218,
+     "end": 20640,
+     "text": "have no more than we can eat ourselves"
+    },
+    {
+     "id": 8,
+     "start": 20940,
+     "end": 23313,
+     "text": "Oh you simpleton said she then we"
+    },
+    {
+     "id": 9,
+     "start": 23313,
+     "end": 25547,
+     "text": "must all four die of hunger you"
+    },
+    {
+     "id": 10,
+     "start": 25547,
+     "end": 28060,
+     "text": "had better plane the coffins for us"
+    },
+    {
+     "id": 11,
+     "start": 28360,
+     "end": 31376,
+     "text": "But she left him no peace till he consented"
+    },
+    {
+     "id": 12,
+     "start": 31376,
+     "end": 33997,
+     "text": "Ah father said hansel i am looking at"
+    },
+    {
+     "id": 13,
+     "start": 33997,
+     "end": 36619,
+     "text": "my white cat sitting upon the roof of"
+    },
+    {
+     "id": 14,
+     "start": 36619,
+     "end": 39171,
+     "text": "the house and trying to say good bye"
+    },
+    {
+     "id": 15,
+     "start": 39471,
+     "end": 42034,
+     "text": "But in reality hansel was not looking at"
+    },
+    {
+     "id": 16,
+     "start": 42034,
+     "end": 44723,
+     "text": "a cat but every time he stopped he dropped"
+    },
+    {
+     "id": 17,
+     "start": 44723,
+     "end": 47286,
+     "text": "a pebble out of his pocket upon the path"
+    },
+    {
+     "id": 18,
+     "start": 47586,
+     "end": 50843,
+     "text": "But her husband felt heavy at heart and thought it"
+    },
+    {
+     "id": 19,
+     "start": 50843,
+     "end": 54291,
+     "text": "were better to share the last crust with the children"
+    }
+   ]
+  },
+  {
+   "id": "t-human-1/captions 3.5 s late",
+   "group": "tuning",
+   "recording": "t-human-1",
+   "what": "captions 3.5 s late",
+   "truth": "timing",
+   "stops": 3900,
+   "offset": -3500,
+   "cues": [
+    {
+     "id": 1,
+     "start": 3900,
+     "end": 6655,
+     "text": "He had little enough to break or bite and"
+    },
+    {
+     "id": 2,
+     "start": 6655,
+     "end": 9739,
+     "text": "once when there was a great famine in the land"
+    },
+    {
+     "id": 3,
+     "start": 9739,
+     "end": 13150,
+     "text": "he could hardly procure even his daily bread and as"
+    },
+    {
+     "id": 4,
+     "start": 13150,
+     "end": 16233,
+     "text": "he lay thinking in his bed one night he sighed"
+    },
+    {
+     "id": 5,
+     "start": 16233,
+     "end": 19120,
+     "text": "and said to his wife what will become of us"
+    },
+    {
+     "id": 6,
+     "start": 19420,
+     "end": 21718,
+     "text": "How can we feed our children when we"
+    },
+    {
+     "id": 7,
+     "start": 21718,
+     "end": 24140,
+     "text": "have no more than we can eat ourselves"
+    },
+    {
+     "id": 8,
+     "start": 24440,
+     "end": 26813,
+     "text": "Oh you simpleton said she then we"
+    },
+    {
+     "id": 9,
+     "start": 26813,
+     "end": 29047,
+     "text": "must all four die of hunger you"
+    },
+    {
+     "id": 10,
+     "start": 29047,
+     "end": 31560,
+     "text": "had better plane the coffins for us"
+    },
+    {
+     "id": 11,
+     "start": 31860,
+     "end": 34876,
+     "text": "But she left him no peace till he consented"
+    },
+    {
+     "id": 12,
+     "start": 34876,
+     "end": 37960,
+     "text": "saying ah but i shall miss the poor children"
+    },
+    {
+     "id": 13,
+     "start": 38260,
+     "end": 40768,
+     "text": "And as soon as their parents had gone"
+    },
+    {
+     "id": 14,
+     "start": 40768,
+     "end": 42748,
+     "text": "to sleep he got up put on his"
+    },
+    {
+     "id": 15,
+     "start": 42748,
+     "end": 45520,
+     "text": "coat and unbarring the back door went out"
+    },
+    {
+     "id": 16,
+     "start": 45820,
+     "end": 48441,
+     "text": "Ah father said hansel i am looking at"
+    },
+    {
+     "id": 17,
+     "start": 48441,
+     "end": 51063,
+     "text": "my white cat sitting upon the roof of"
+    },
+    {
+     "id": 18,
+     "start": 51063,
+     "end": 53615,
+     "text": "the house and trying to say good bye"
+    },
+    {
+     "id": 19,
+     "start": 53915,
+     "end": 56478,
+     "text": "But in reality hansel was not looking at"
+    },
+    {
+     "id": 20,
+     "start": 56478,
+     "end": 59167,
+     "text": "a cat but every time he stopped he dropped"
+    },
+    {
+     "id": 21,
+     "start": 59167,
+     "end": 61730,
+     "text": "a pebble out of his pocket upon the path"
+    },
+    {
+     "id": 22,
+     "start": 62030,
+     "end": 65287,
+     "text": "But her husband felt heavy at heart and thought it"
+    },
+    {
+     "id": 23,
+     "start": 65287,
+     "end": 68735,
+     "text": "were better to share the last crust with the children"
+    }
+   ]
+  },
+  {
+   "id": "t-human-2/own captions",
+   "group": "tuning",
+   "recording": "t-human-2",
+   "what": "own captions",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 4950,
+     "text": "It had no ornamentation being exceedingly plain in appearance"
+    },
+    {
+     "id": 2,
+     "start": 5250,
+     "end": 7768,
+     "text": "Here said one of their guides as the"
+    },
+    {
+     "id": 3,
+     "start": 7768,
+     "end": 11442,
+     "text": "procession halted before the little stone building is"
+    },
+    {
+     "id": 4,
+     "start": 11442,
+     "end": 14300,
+     "text": "the palace of tourmaline who is our queen"
+    },
+    {
+     "id": 5,
+     "start": 14600,
+     "end": 17385,
+     "text": "What that little cabin"
+    },
+    {
+     "id": 6,
+     "start": 17685,
+     "end": 20415,
+     "text": "Exclaimed trot of course"
+    },
+    {
+     "id": 7,
+     "start": 20715,
+     "end": 23228,
+     "text": "Did you suppose a palace would be like one"
+    },
+    {
+     "id": 8,
+     "start": 23228,
+     "end": 26910,
+     "text": "of our handsome residences asked the woman evidently surprised"
+    },
+    {
+     "id": 9,
+     "start": 27210,
+     "end": 30306,
+     "text": "These intruders are very peculiar people"
+    },
+    {
+     "id": 10,
+     "start": 30306,
+     "end": 32420,
+     "text": "remarked a man in the crowd"
+    },
+    {
+     "id": 11,
+     "start": 32720,
+     "end": 37650,
+     "text": "They seem very ignorant poor things said another in reply"
+    },
+    {
+     "id": 12,
+     "start": 37950,
+     "end": 39927,
+     "text": "The people must wait outside for there"
+    },
+    {
+     "id": 13,
+     "start": 39927,
+     "end": 41650,
+     "text": "is no room for them in the palace"
+    },
+    {
+     "id": 14,
+     "start": 41950,
+     "end": 44992,
+     "text": "So they followed her through the low archway and"
+    },
+    {
+     "id": 15,
+     "start": 44992,
+     "end": 47786,
+     "text": "in a room beyond very simply furnished sat a"
+    },
+    {
+     "id": 16,
+     "start": 47786,
+     "end": 51200,
+     "text": "young girl engaged in darning a pair of pink stockings"
+    },
+    {
+     "id": 17,
+     "start": 51500,
+     "end": 54279,
+     "text": "She was a beautiful girl of about seventeen"
+    },
+    {
+     "id": 18,
+     "start": 54279,
+     "end": 56426,
+     "text": "years of age not fat like all the"
+    },
+    {
+     "id": 19,
+     "start": 56426,
+     "end": 59016,
+     "text": "rest of the pinkies but slender and well"
+    },
+    {
+     "id": 20,
+     "start": 59016,
+     "end": 61795,
+     "text": "formed according to our own ideas of beauty"
+    }
+   ]
+  },
+  {
+   "id": "t-human-2/section removed",
+   "group": "tuning",
+   "recording": "t-human-2",
+   "what": "section removed",
+   "truth": "removed",
+   "stops": 32720,
+   "resumes": 32720,
+   "offset": -15060,
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 4950,
+     "text": "It had no ornamentation being exceedingly plain in appearance"
+    },
+    {
+     "id": 2,
+     "start": 5250,
+     "end": 7768,
+     "text": "Here said one of their guides as the"
+    },
+    {
+     "id": 3,
+     "start": 7768,
+     "end": 11442,
+     "text": "procession halted before the little stone building is"
+    },
+    {
+     "id": 4,
+     "start": 11442,
+     "end": 14300,
+     "text": "the palace of tourmaline who is our queen"
+    },
+    {
+     "id": 5,
+     "start": 14600,
+     "end": 17385,
+     "text": "What that little cabin"
+    },
+    {
+     "id": 6,
+     "start": 17685,
+     "end": 20415,
+     "text": "Exclaimed trot of course"
+    },
+    {
+     "id": 7,
+     "start": 20715,
+     "end": 23228,
+     "text": "Did you suppose a palace would be like one"
+    },
+    {
+     "id": 8,
+     "start": 23228,
+     "end": 26910,
+     "text": "of our handsome residences asked the woman evidently surprised"
+    },
+    {
+     "id": 9,
+     "start": 27210,
+     "end": 30306,
+     "text": "These intruders are very peculiar people"
+    },
+    {
+     "id": 10,
+     "start": 30306,
+     "end": 32420,
+     "text": "remarked a man in the crowd"
+    },
+    {
+     "id": 11,
+     "start": 32720,
+     "end": 36520,
+     "text": "Her complexion was not a decided pink but a soft"
+    },
+    {
+     "id": 12,
+     "start": 36770,
+     "end": 40570,
+     "text": "rosy tint not much deeper than that of trot's skin"
+    },
+    {
+     "id": 13,
+     "start": 40820,
+     "end": 43860,
+     "text": "What is it coralie she asked the woman"
+    },
+    {
+     "id": 14,
+     "start": 44110,
+     "end": 47530,
+     "text": "The queen gazed upon our friends with evident interest"
+    },
+    {
+     "id": 15,
+     "start": 47780,
+     "end": 52710,
+     "text": "They seem very ignorant poor things said another in reply"
+    },
+    {
+     "id": 16,
+     "start": 53010,
+     "end": 54987,
+     "text": "The people must wait outside for there"
+    },
+    {
+     "id": 17,
+     "start": 54987,
+     "end": 56710,
+     "text": "is no room for them in the palace"
+    },
+    {
+     "id": 18,
+     "start": 57010,
+     "end": 60052,
+     "text": "So they followed her through the low archway and"
+    },
+    {
+     "id": 19,
+     "start": 60052,
+     "end": 62846,
+     "text": "in a room beyond very simply furnished sat a"
+    },
+    {
+     "id": 20,
+     "start": 62846,
+     "end": 66260,
+     "text": "young girl engaged in darning a pair of pink stockings"
+    },
+    {
+     "id": 21,
+     "start": 66560,
+     "end": 69339,
+     "text": "She was a beautiful girl of about seventeen"
+    },
+    {
+     "id": 22,
+     "start": 69339,
+     "end": 71486,
+     "text": "years of age not fat like all the"
+    },
+    {
+     "id": 23,
+     "start": 71486,
+     "end": 74076,
+     "text": "rest of the pinkies but slender and well"
+    },
+    {
+     "id": 24,
+     "start": 74076,
+     "end": 76855,
+     "text": "formed according to our own ideas of beauty"
+    }
+   ]
+  },
+  {
+   "id": "t-human-2/section replaced",
+   "group": "tuning",
+   "recording": "t-human-2",
+   "what": "section replaced",
+   "truth": "replaced",
+   "stops": 23228,
+   "resumes": 37950,
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 4950,
+     "text": "It had no ornamentation being exceedingly plain in appearance"
+    },
+    {
+     "id": 2,
+     "start": 5250,
+     "end": 7768,
+     "text": "Here said one of their guides as the"
+    },
+    {
+     "id": 3,
+     "start": 7768,
+     "end": 11442,
+     "text": "procession halted before the little stone building is"
+    },
+    {
+     "id": 4,
+     "start": 11442,
+     "end": 14300,
+     "text": "the palace of tourmaline who is our queen"
+    },
+    {
+     "id": 5,
+     "start": 14600,
+     "end": 17385,
+     "text": "What that little cabin"
+    },
+    {
+     "id": 6,
+     "start": 17685,
+     "end": 20415,
+     "text": "Exclaimed trot of course"
+    },
+    {
+     "id": 7,
+     "start": 20715,
+     "end": 23228,
+     "text": "Did you suppose a palace would be like one"
+    },
+    {
+     "id": 8,
+     "start": 23228,
+     "end": 26910,
+     "text": "She smiled a little sadly at trot seemed to approve"
+    },
+    {
+     "id": 9,
+     "start": 27210,
+     "end": 30306,
+     "text": "button bright's open frank face and was quite surprised because"
+    },
+    {
+     "id": 10,
+     "start": 30306,
+     "end": 32420,
+     "text": "cap'n bill was so much bigger than her own people"
+    },
+    {
+     "id": 11,
+     "start": 32720,
+     "end": 37650,
+     "text": "Are you a giant"
+    },
+    {
+     "id": 12,
+     "start": 37950,
+     "end": 39927,
+     "text": "The people must wait outside for there"
+    },
+    {
+     "id": 13,
+     "start": 39927,
+     "end": 41650,
+     "text": "is no room for them in the palace"
+    },
+    {
+     "id": 14,
+     "start": 41950,
+     "end": 44992,
+     "text": "So they followed her through the low archway and"
+    },
+    {
+     "id": 15,
+     "start": 44992,
+     "end": 47786,
+     "text": "in a room beyond very simply furnished sat a"
+    },
+    {
+     "id": 16,
+     "start": 47786,
+     "end": 51200,
+     "text": "young girl engaged in darning a pair of pink stockings"
+    },
+    {
+     "id": 17,
+     "start": 51500,
+     "end": 54279,
+     "text": "She was a beautiful girl of about seventeen"
+    },
+    {
+     "id": 18,
+     "start": 54279,
+     "end": 56426,
+     "text": "years of age not fat like all the"
+    },
+    {
+     "id": 19,
+     "start": 56426,
+     "end": 59016,
+     "text": "rest of the pinkies but slender and well"
+    },
+    {
+     "id": 20,
+     "start": 59016,
+     "end": 61795,
+     "text": "formed according to our own ideas of beauty"
+    }
+   ]
+  },
+  {
+   "id": "t-human-3/shortened captions",
+   "group": "tuning",
+   "recording": "t-human-3",
+   "what": "shortened captions",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 4173,
+     "text": "Because you instead of the"
+    },
+    {
+     "id": 2,
+     "start": 4173,
+     "end": 7874,
+     "text": "princess has without a"
+    },
+    {
+     "id": 3,
+     "start": 7874,
+     "end": 11285,
+     "text": "bow poor shaggy sits there a cooing"
+    },
+    {
+     "id": 4,
+     "start": 11585,
+     "end": 15020,
+     "text": "has gone and for good answered"
+    },
+    {
+     "id": 5,
+     "start": 15020,
+     "end": 18318,
+     "text": "who had managed to into the beside"
+    },
+    {
+     "id": 6,
+     "start": 18318,
+     "end": 22715,
+     "text": "the and had witnessed occurrences much interest"
+    },
+    {
+     "id": 7,
+     "start": 23015,
+     "end": 25939,
+     "text": "I have remained a because"
+    },
+    {
+     "id": 8,
+     "start": 25939,
+     "end": 28351,
+     "text": "i wished to be and with"
+    },
+    {
+     "id": 9,
+     "start": 28351,
+     "end": 31713,
+     "text": "forward and burst the chains"
+    },
+    {
+     "id": 10,
+     "start": 31713,
+     "end": 34490,
+     "text": "as easily as they had been threads"
+    },
+    {
+     "id": 11,
+     "start": 34790,
+     "end": 37072,
+     "text": "The little girl had been asleep but"
+    },
+    {
+     "id": 12,
+     "start": 37072,
+     "end": 39545,
+     "text": "raps opened door"
+    },
+    {
+     "id": 13,
+     "start": 39845,
+     "end": 41765,
+     "text": "The king fled in disgrace"
+    },
+    {
+     "id": 14,
+     "start": 41765,
+     "end": 44070,
+     "text": "and your friends for you"
+    },
+    {
+     "id": 15,
+     "start": 44370,
+     "end": 46753,
+     "text": "I long to send"
+    },
+    {
+     "id": 16,
+     "start": 46753,
+     "end": 48995,
+     "text": "him away he would not do so"
+    },
+    {
+     "id": 17,
+     "start": 49295,
+     "end": 51526,
+     "text": "I also offered help your brother"
+    },
+    {
+     "id": 18,
+     "start": 51526,
+     "end": 53385,
+     "text": "to escape but he would not"
+    },
+    {
+     "id": 19,
+     "start": 53685,
+     "end": 57740,
+     "text": "He eats replied the new king"
+    },
+    {
+     "id": 20,
+     "start": 58040,
+     "end": 61710,
+     "text": "I hope he work too said shaggy"
+    },
+    {
+     "id": 21,
+     "start": 62010,
+     "end": 63920,
+     "text": "He doesn't work at all"
+    },
+    {
+     "id": 22,
+     "start": 64220,
+     "end": 66988,
+     "text": "fact he can do in these"
+    },
+    {
+     "id": 23,
+     "start": 66988,
+     "end": 70259,
+     "text": "dominions as well as our numbers so"
+    },
+    {
+     "id": 24,
+     "start": 70259,
+     "end": 73215,
+     "text": "that it us to keep them busy"
+    },
+    {
+     "id": 25,
+     "start": 73515,
+     "end": 76695,
+     "text": "Not exactly returned kaliko"
+    },
+    {
+     "id": 26,
+     "start": 76995,
+     "end": 79035,
+     "text": "Where is brother now"
+    },
+    {
+     "id": 27,
+     "start": 79335,
+     "end": 83035,
+     "text": "metal forest"
+    },
+    {
+     "id": 28,
+     "start": 83335,
+     "end": 85075,
+     "text": "Where is that"
+    },
+    {
+     "id": 29,
+     "start": 85375,
+     "end": 88435,
+     "text": "The metal forest is in great domed"
+    },
+    {
+     "id": 30,
+     "start": 88435,
+     "end": 92750,
+     "text": "largest all dominions"
+    },
+    {
+     "id": 31,
+     "start": 93050,
+     "end": 95330,
+     "text": "Kaliko hesitated"
+    },
+    {
+     "id": 32,
+     "start": 95630,
+     "end": 98748,
+     "text": "However if we look sharp we may be"
+    },
+    {
+     "id": 33,
+     "start": 98748,
+     "end": 102490,
+     "text": "able discover one secret"
+    }
+   ]
+  },
+  {
+   "id": "t-human-3/captions of another recording",
+   "group": "tuning",
+   "recording": "t-human-3",
+   "what": "captions of another recording",
+   "truth": "different",
+   "stops": 0,
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3155,
+     "text": "He had little enough to break or bite and"
+    },
+    {
+     "id": 2,
+     "start": 3155,
+     "end": 6239,
+     "text": "once when there was a great famine in the land"
+    },
+    {
+     "id": 3,
+     "start": 6239,
+     "end": 9650,
+     "text": "he could hardly procure even his daily bread and as"
+    },
+    {
+     "id": 4,
+     "start": 9650,
+     "end": 12733,
+     "text": "he lay thinking in his bed one night he sighed"
+    },
+    {
+     "id": 5,
+     "start": 12733,
+     "end": 15620,
+     "text": "and said to his wife what will become of us"
+    },
+    {
+     "id": 6,
+     "start": 15920,
+     "end": 18218,
+     "text": "How can we feed our children when we"
+    },
+    {
+     "id": 7,
+     "start": 18218,
+     "end": 20640,
+     "text": "have no more than we can eat ourselves"
+    },
+    {
+     "id": 8,
+     "start": 20940,
+     "end": 23313,
+     "text": "Oh you simpleton said she then we"
+    },
+    {
+     "id": 9,
+     "start": 23313,
+     "end": 25547,
+     "text": "must all four die of hunger you"
+    },
+    {
+     "id": 10,
+     "start": 25547,
+     "end": 28060,
+     "text": "had better plane the coffins for us"
+    },
+    {
+     "id": 11,
+     "start": 28360,
+     "end": 31376,
+     "text": "But she left him no peace till he consented"
+    },
+    {
+     "id": 12,
+     "start": 31376,
+     "end": 34460,
+     "text": "saying ah but i shall miss the poor children"
+    },
+    {
+     "id": 13,
+     "start": 34760,
+     "end": 37268,
+     "text": "And as soon as their parents had gone"
+    },
+    {
+     "id": 14,
+     "start": 37268,
+     "end": 39248,
+     "text": "to sleep he got up put on his"
+    },
+    {
+     "id": 15,
+     "start": 39248,
+     "end": 42020,
+     "text": "coat and unbarring the back door went out"
+    },
+    {
+     "id": 16,
+     "start": 42320,
+     "end": 44941,
+     "text": "Ah father said hansel i am looking at"
+    },
+    {
+     "id": 17,
+     "start": 44941,
+     "end": 47563,
+     "text": "my white cat sitting upon the roof of"
+    },
+    {
+     "id": 18,
+     "start": 47563,
+     "end": 50115,
+     "text": "the house and trying to say good bye"
+    },
+    {
+     "id": 19,
+     "start": 50415,
+     "end": 52978,
+     "text": "But in reality hansel was not looking at"
+    },
+    {
+     "id": 20,
+     "start": 52978,
+     "end": 55667,
+     "text": "a cat but every time he stopped he dropped"
+    },
+    {
+     "id": 21,
+     "start": 55667,
+     "end": 58230,
+     "text": "a pebble out of his pocket upon the path"
+    },
+    {
+     "id": 22,
+     "start": 58530,
+     "end": 61787,
+     "text": "But her husband felt heavy at heart and thought it"
+    },
+    {
+     "id": 23,
+     "start": 61787,
+     "end": 65235,
+     "text": "were better to share the last crust with the children"
+    }
+   ]
+  },
+  {
+   "id": "t-human-3/wrong frame rate, x1.0427",
+   "group": "tuning",
+   "recording": "t-human-3",
+   "what": "wrong frame rate, x1.0427",
+   "truth": "timing",
+   "offset": -4217,
+   "cues": [
+    {
+     "id": 1,
+     "start": 417,
+     "end": 4351,
+     "text": "Because you were sleeping instead of conquering the"
+    },
+    {
+     "id": 2,
+     "start": 4351,
+     "end": 8210,
+     "text": "lovely rose princess has become a fiddle without a"
+    },
+    {
+     "id": 3,
+     "start": 8210,
+     "end": 11767,
+     "text": "bow while poor shaggy sits there a cooing dove"
+    },
+    {
+     "id": 4,
+     "start": 12080,
+     "end": 15661,
+     "text": "He has gone and gone for good answered polychrome"
+    },
+    {
+     "id": 5,
+     "start": 15661,
+     "end": 19100,
+     "text": "who had managed to squeeze into the room beside"
+    },
+    {
+     "id": 6,
+     "start": 19100,
+     "end": 23685,
+     "text": "the dragon and had witnessed the occurrences with much interest"
+    },
+    {
+     "id": 7,
+     "start": 23998,
+     "end": 27047,
+     "text": "I have remained a prisoner only because"
+    },
+    {
+     "id": 8,
+     "start": 27047,
+     "end": 29562,
+     "text": "i wished to be one and with this"
+    },
+    {
+     "id": 9,
+     "start": 29562,
+     "end": 33067,
+     "text": "he stepped forward and burst the stout chains"
+    },
+    {
+     "id": 10,
+     "start": 33067,
+     "end": 35963,
+     "text": "as easily as if they had been threads"
+    },
+    {
+     "id": 11,
+     "start": 36276,
+     "end": 38655,
+     "text": "The little girl had been asleep but"
+    },
+    {
+     "id": 12,
+     "start": 38655,
+     "end": 41234,
+     "text": "she heard the raps and opened the door"
+    },
+    {
+     "id": 13,
+     "start": 41547,
+     "end": 43549,
+     "text": "The king has fled in disgrace"
+    },
+    {
+     "id": 14,
+     "start": 43549,
+     "end": 45952,
+     "text": "and your friends are asking for you"
+    },
+    {
+     "id": 15,
+     "start": 46265,
+     "end": 48750,
+     "text": "I begged ruggedo long ago to send"
+    },
+    {
+     "id": 16,
+     "start": 48750,
+     "end": 51088,
+     "text": "him away but he would not do so"
+    },
+    {
+     "id": 17,
+     "start": 51400,
+     "end": 53727,
+     "text": "I also offered to help your brother"
+    },
+    {
+     "id": 18,
+     "start": 53727,
+     "end": 55665,
+     "text": "to escape but he would not go"
+    },
+    {
+     "id": 19,
+     "start": 55978,
+     "end": 60206,
+     "text": "He eats and sleeps very steadily replied the new king"
+    },
+    {
+     "id": 20,
+     "start": 60519,
+     "end": 64346,
+     "text": "I hope he doesn't work too hard said shaggy"
+    },
+    {
+     "id": 21,
+     "start": 64658,
+     "end": 66650,
+     "text": "He doesn't work at all"
+    },
+    {
+     "id": 22,
+     "start": 66963,
+     "end": 69849,
+     "text": "In fact there is nothing he can do in these"
+    },
+    {
+     "id": 23,
+     "start": 69849,
+     "end": 73260,
+     "text": "dominions as well as our nomes whose numbers are so"
+    },
+    {
+     "id": 24,
+     "start": 73260,
+     "end": 76342,
+     "text": "great that it worries us to keep them all busy"
+    },
+    {
+     "id": 25,
+     "start": 76655,
+     "end": 79971,
+     "text": "Not exactly returned kaliko"
+    },
+    {
+     "id": 26,
+     "start": 80283,
+     "end": 82411,
+     "text": "Where is my brother now"
+    },
+    {
+     "id": 27,
+     "start": 82723,
+     "end": 86581,
+     "text": "Inquired shaggy in the metal forest"
+    },
+    {
+     "id": 28,
+     "start": 86894,
+     "end": 88709,
+     "text": "Where is that"
+    },
+    {
+     "id": 29,
+     "start": 89021,
+     "end": 92212,
+     "text": "The metal forest is in the great domed"
+    },
+    {
+     "id": 30,
+     "start": 92212,
+     "end": 96711,
+     "text": "cavern the largest in all our dominions replied kaliko"
+    },
+    {
+     "id": 31,
+     "start": 97024,
+     "end": 99401,
+     "text": "Kaliko hesitated"
+    },
+    {
+     "id": 32,
+     "start": 99714,
+     "end": 102965,
+     "text": "However if we look sharp we may be"
+    },
+    {
+     "id": 33,
+     "start": 102965,
+     "end": 106867,
+     "text": "able to discover one of these secret ways"
+    }
+   ]
+  },
+  {
+   "id": "t-synthetic-1/own captions",
+   "group": "tuning",
+   "recording": "t-synthetic-1",
+   "what": "own captions",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 7000,
+     "end": 10020,
+     "text": "Rosa built her first kite from a torn bedsheet."
+    },
+    {
+     "id": 2,
+     "start": 10820,
+     "end": 13955,
+     "text": "The wind on Culver Hill snapped the string in seconds."
+    },
+    {
+     "id": 3,
+     "start": 14755,
+     "end": 17285,
+     "text": "She walked home and drew a stronger frame."
+    },
+    {
+     "id": 4,
+     "start": 18085,
+     "end": 20820,
+     "text": "Her uncle lent her bamboo from his garden."
+    },
+    {
+     "id": 5,
+     "start": 21620,
+     "end": 24585,
+     "text": "The second kite climbed higher than the church tower."
+    },
+    {
+     "id": 6,
+     "start": 25385,
+     "end": 28800,
+     "text": "Neighbours came out to photograph it against the clouds."
+    },
+    {
+     "id": 7,
+     "start": 29600,
+     "end": 32180,
+     "text": "A teacher asked if the whole class could learn."
+    },
+    {
+     "id": 8,
+     "start": 32980,
+     "end": 36560,
+     "text": "They spent every Friday cutting paper and tying knots."
+    },
+    {
+     "id": 9,
+     "start": 37360,
+     "end": 40470,
+     "text": "By June twenty six kites were ready to fly."
+    },
+    {
+     "id": 10,
+     "start": 41270,
+     "end": 44500,
+     "text": "The festival drew visitors from three counties."
+    },
+    {
+     "id": 11,
+     "start": 45300,
+     "end": 48370,
+     "text": "Rain threatened, but the sky cleared before noon."
+    },
+    {
+     "id": 12,
+     "start": 49170,
+     "end": 51680,
+     "text": "Rosa still keeps that bedsheet in a drawer."
+    }
+   ]
+  },
+  {
+   "id": "t-synthetic-1/paraphrased captions",
+   "group": "tuning",
+   "recording": "t-synthetic-1",
+   "what": "paraphrased captions",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 7000,
+     "end": 10020,
+     "text": "Rosa's first kite was an old sheet."
+    },
+    {
+     "id": 2,
+     "start": 10820,
+     "end": 13955,
+     "text": "Up on Culver Hill the string broke almost at once."
+    },
+    {
+     "id": 3,
+     "start": 14755,
+     "end": 17285,
+     "text": "Back home, she designed a tougher frame."
+    },
+    {
+     "id": 4,
+     "start": 18085,
+     "end": 20820,
+     "text": "Her uncle gave her some bamboo."
+    },
+    {
+     "id": 5,
+     "start": 21620,
+     "end": 24585,
+     "text": "Kite number two rose above the church."
+    },
+    {
+     "id": 6,
+     "start": 25385,
+     "end": 28800,
+     "text": "People came outside to take pictures."
+    },
+    {
+     "id": 7,
+     "start": 29600,
+     "end": 32180,
+     "text": "A teacher wanted her pupils to try."
+    },
+    {
+     "id": 8,
+     "start": 32980,
+     "end": 36560,
+     "text": "Every Friday they cut paper and tied knots."
+    },
+    {
+     "id": 9,
+     "start": 37360,
+     "end": 40470,
+     "text": "By June they had 26 kites."
+    },
+    {
+     "id": 10,
+     "start": 41270,
+     "end": 44500,
+     "text": "Visitors from three counties came to the festival."
+    },
+    {
+     "id": 11,
+     "start": 45300,
+     "end": 48370,
+     "text": "It nearly rained, then cleared up."
+    },
+    {
+     "id": 12,
+     "start": 49170,
+     "end": 51680,
+     "text": "Rosa never threw the sheet away."
+    }
+   ]
+  },
+  {
+   "id": "t-synthetic-1/captions 6 s early",
+   "group": "tuning",
+   "recording": "t-synthetic-1",
+   "what": "captions 6 s early",
+   "truth": "timing",
+   "stops": 1000,
+   "offset": 6000,
+   "cues": [
+    {
+     "id": 1,
+     "start": 1000,
+     "end": 4020,
+     "text": "Rosa built her first kite from a torn bedsheet."
+    },
+    {
+     "id": 2,
+     "start": 4820,
+     "end": 7955,
+     "text": "The wind on Culver Hill snapped the string in seconds."
+    },
+    {
+     "id": 3,
+     "start": 8755,
+     "end": 11285,
+     "text": "She walked home and drew a stronger frame."
+    },
+    {
+     "id": 4,
+     "start": 12085,
+     "end": 14820,
+     "text": "Her uncle lent her bamboo from his garden."
+    },
+    {
+     "id": 5,
+     "start": 15620,
+     "end": 18585,
+     "text": "The second kite climbed higher than the church tower."
+    },
+    {
+     "id": 6,
+     "start": 19385,
+     "end": 22800,
+     "text": "Neighbours came out to photograph it against the clouds."
+    },
+    {
+     "id": 7,
+     "start": 23600,
+     "end": 26180,
+     "text": "A teacher asked if the whole class could learn."
+    },
+    {
+     "id": 8,
+     "start": 26980,
+     "end": 30560,
+     "text": "They spent every Friday cutting paper and tying knots."
+    },
+    {
+     "id": 9,
+     "start": 31360,
+     "end": 34470,
+     "text": "By June twenty six kites were ready to fly."
+    },
+    {
+     "id": 10,
+     "start": 35270,
+     "end": 38500,
+     "text": "The festival drew visitors from three counties."
+    },
+    {
+     "id": 11,
+     "start": 39300,
+     "end": 42370,
+     "text": "Rain threatened, but the sky cleared before noon."
+    },
+    {
+     "id": 12,
+     "start": 43170,
+     "end": 45680,
+     "text": "Rosa still keeps that bedsheet in a drawer."
+    }
+   ]
+  },
+  {
+   "id": "t-synthetic-2/captions 1 s late",
+   "group": "tuning",
+   "recording": "t-synthetic-2",
+   "what": "captions 1 s late",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 1400,
+     "end": 4510,
+     "text": "The station clock had been wrong for eleven years."
+    },
+    {
+     "id": 2,
+     "start": 5310,
+     "end": 9095,
+     "text": "Commuters learned to subtract nine minutes in their heads."
+    },
+    {
+     "id": 3,
+     "start": 9895,
+     "end": 13745,
+     "text": "Then a retired engineer named Walter offered to repair it."
+    },
+    {
+     "id": 4,
+     "start": 14545,
+     "end": 17520,
+     "text": "He carried his tools up a ladder in the snow."
+    },
+    {
+     "id": 5,
+     "start": 18320,
+     "end": 21150,
+     "text": "Inside the case he found a sparrow's nest."
+    },
+    {
+     "id": 6,
+     "start": 21950,
+     "end": 25100,
+     "text": "He waited until spring before touching the gears."
+    },
+    {
+     "id": 7,
+     "start": 25900,
+     "end": 29330,
+     "text": "The council sent a polite letter about the delay."
+    },
+    {
+     "id": 8,
+     "start": 30130,
+     "end": 33235,
+     "text": "Walter replied with a photograph of four chicks."
+    },
+    {
+     "id": 9,
+     "start": 34035,
+     "end": 37020,
+     "text": "In May the family flew and the work began."
+    },
+    {
+     "id": 10,
+     "start": 37820,
+     "end": 41105,
+     "text": "The new pendulum came from a workshop in Leeds."
+    },
+    {
+     "id": 11,
+     "start": 41905,
+     "end": 45130,
+     "text": "At noon on Saturday the clock struck twelve."
+    },
+    {
+     "id": 12,
+     "start": 45930,
+     "end": 49190,
+     "text": "Half the platform missed their trains out of habit."
+    }
+   ]
+  },
+  {
+   "id": "t-synthetic-2/opening added",
+   "group": "tuning",
+   "recording": "t-synthetic-2",
+   "what": "opening added",
+   "truth": "added",
+   "stops": 0,
+   "resumes": 13545,
+   "offset": 13545,
+   "cues": [
+    {
+     "id": 1,
+     "start": 0,
+     "end": 2975,
+     "text": "He carried his tools up a ladder in the snow."
+    },
+    {
+     "id": 2,
+     "start": 3775,
+     "end": 6605,
+     "text": "Inside the case he found a sparrow's nest."
+    },
+    {
+     "id": 3,
+     "start": 7405,
+     "end": 10555,
+     "text": "He waited until spring before touching the gears."
+    },
+    {
+     "id": 4,
+     "start": 11355,
+     "end": 14785,
+     "text": "The council sent a polite letter about the delay."
+    },
+    {
+     "id": 5,
+     "start": 15585,
+     "end": 18690,
+     "text": "Walter replied with a photograph of four chicks."
+    },
+    {
+     "id": 6,
+     "start": 19490,
+     "end": 22475,
+     "text": "In May the family flew and the work began."
+    },
+    {
+     "id": 7,
+     "start": 23275,
+     "end": 26560,
+     "text": "The new pendulum came from a workshop in Leeds."
+    },
+    {
+     "id": 8,
+     "start": 27360,
+     "end": 30585,
+     "text": "At noon on Saturday the clock struck twelve."
+    },
+    {
+     "id": 9,
+     "start": 31385,
+     "end": 34645,
+     "text": "Half the platform missed their trains out of habit."
+    }
+   ]
+  },
+  {
+   "id": "t-synthetic-2/ending removed",
+   "group": "tuning",
+   "recording": "t-synthetic-2",
+   "what": "ending removed",
+   "truth": "removed",
+   "stops": 49290,
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3510,
+     "text": "The station clock had been wrong for eleven years."
+    },
+    {
+     "id": 2,
+     "start": 4310,
+     "end": 8095,
+     "text": "Commuters learned to subtract nine minutes in their heads."
+    },
+    {
+     "id": 3,
+     "start": 8895,
+     "end": 12745,
+     "text": "Then a retired engineer named Walter offered to repair it."
+    },
+    {
+     "id": 4,
+     "start": 13545,
+     "end": 16520,
+     "text": "He carried his tools up a ladder in the snow."
+    },
+    {
+     "id": 5,
+     "start": 17320,
+     "end": 20150,
+     "text": "Inside the case he found a sparrow's nest."
+    },
+    {
+     "id": 6,
+     "start": 20950,
+     "end": 24100,
+     "text": "He waited until spring before touching the gears."
+    },
+    {
+     "id": 7,
+     "start": 24900,
+     "end": 28330,
+     "text": "The council sent a polite letter about the delay."
+    },
+    {
+     "id": 8,
+     "start": 29130,
+     "end": 32235,
+     "text": "Walter replied with a photograph of four chicks."
+    },
+    {
+     "id": 9,
+     "start": 33035,
+     "end": 36020,
+     "text": "In May the family flew and the work began."
+    },
+    {
+     "id": 10,
+     "start": 36820,
+     "end": 40105,
+     "text": "The new pendulum came from a workshop in Leeds."
+    },
+    {
+     "id": 11,
+     "start": 40905,
+     "end": 44130,
+     "text": "At noon on Saturday the clock struck twelve."
+    },
+    {
+     "id": 12,
+     "start": 44930,
+     "end": 48190,
+     "text": "Half the platform missed their trains out of habit."
+    },
+    {
+     "id": 13,
+     "start": 49290,
+     "end": 52330,
+     "text": "An accountant complained about parking permits all afternoon."
+    },
+    {
+     "id": 14,
+     "start": 52580,
+     "end": 54860,
+     "text": "The spreadsheet contained seventeen impossible columns."
+    },
+    {
+     "id": 15,
+     "start": 55110,
+     "end": 57770,
+     "text": "Nobody recognised the purple invoice from Denmark."
+    },
+    {
+     "id": 16,
+     "start": 58020,
+     "end": 61060,
+     "text": "Eventually they ordered noodles and postponed the meeting."
+    }
+   ]
+  },
+  {
+   "id": "t-synthetic-noisy/own captions, noisy recording",
+   "group": "tuning",
+   "recording": "t-synthetic-noisy",
+   "what": "own captions, noisy recording",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3910,
+     "text": "The museum closed its basement in nineteen seventy two."
+    },
+    {
+     "id": 2,
+     "start": 4710,
+     "end": 7440,
+     "text": "A plumber found the locked door behind a cabinet."
+    },
+    {
+     "id": 3,
+     "start": 8240,
+     "end": 11140,
+     "text": "Behind it stood rows of painted wooden horses."
+    },
+    {
+     "id": 4,
+     "start": 11940,
+     "end": 14390,
+     "text": "They belonged to a carousel from the seaside."
+    },
+    {
+     "id": 5,
+     "start": 15190,
+     "end": 18390,
+     "text": "Volunteers cleaned each horse with cotton and patience."
+    },
+    {
+     "id": 6,
+     "start": 19190,
+     "end": 21655,
+     "text": "One saddle still held a ticket stub."
+    },
+    {
+     "id": 7,
+     "start": 22455,
+     "end": 25500,
+     "text": "The owner's granddaughter recognised the handwriting."
+    },
+    {
+     "id": 8,
+     "start": 26300,
+     "end": 29640,
+     "text": "She brought photographs that nobody had catalogued."
+    }
+   ]
+  },
+  {
+   "id": "t-music/captions over music, no speech",
+   "group": "tuning",
+   "recording": "t-music",
+   "what": "captions over music, no speech",
+   "truth": "unknowable",
+   "cues": [
+    {
+     "id": 1,
+     "start": 7000,
+     "end": 10020,
+     "text": "Rosa built her first kite from a torn bedsheet."
+    },
+    {
+     "id": 2,
+     "start": 10820,
+     "end": 13955,
+     "text": "The wind on Culver Hill snapped the string in seconds."
+    },
+    {
+     "id": 3,
+     "start": 14755,
+     "end": 17285,
+     "text": "She walked home and drew a stronger frame."
+    }
+   ]
+  },
+  {
+   "id": "u-human-1/own captions",
+   "group": "unseen",
+   "recording": "u-human-1",
+   "what": "own captions",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3530,
+     "text": "Shasta rambles and modoc memories"
+    },
+    {
+     "id": 2,
+     "start": 3830,
+     "end": 8336,
+     "text": "Arctic beauty and desolation with their blessings and dangers"
+    },
+    {
+     "id": 3,
+     "start": 8336,
+     "end": 11825,
+     "text": "all may be found here to test the endurance and"
+    },
+    {
+     "id": 4,
+     "start": 11825,
+     "end": 16404,
+     "text": "skill of adventurous climbers but far better than climbing the"
+    },
+    {
+     "id": 5,
+     "start": 16404,
+     "end": 20765,
+     "text": "mountain is going around its warm fertile base enjoying its"
+    },
+    {
+     "id": 6,
+     "start": 20765,
+     "end": 24690,
+     "text": "bounties like a bee circling around a bank of flowers"
+    },
+    {
+     "id": 7,
+     "start": 24990,
+     "end": 28539,
+     "text": "Perhaps the profession of doing good may be full"
+    },
+    {
+     "id": 8,
+     "start": 28539,
+     "end": 32160,
+     "text": "but every body should be kind at least to himself"
+    },
+    {
+     "id": 9,
+     "start": 32460,
+     "end": 37130,
+     "text": "Go quietly alone no harm will befall you"
+    },
+    {
+     "id": 10,
+     "start": 37430,
+     "end": 40315,
+     "text": "But it is far better to go afoot"
+    },
+    {
+     "id": 11,
+     "start": 40615,
+     "end": 42958,
+     "text": "One blanket will be enough to carry"
+    },
+    {
+     "id": 12,
+     "start": 42958,
+     "end": 45691,
+     "text": "or you may forego the pleasure and burden"
+    },
+    {
+     "id": 13,
+     "start": 45691,
+     "end": 49075,
+     "text": "altogether as wood for fires is everywhere abundant"
+    },
+    {
+     "id": 14,
+     "start": 49375,
+     "end": 51925,
+     "text": "Only a little food will be required"
+    },
+    {
+     "id": 15,
+     "start": 52225,
+     "end": 54818,
+     "text": "Thus one saunters on and on in the"
+    },
+    {
+     "id": 16,
+     "start": 54818,
+     "end": 59190,
+     "text": "glorious radiance in utter peace and forgetfulness of time"
+    },
+    {
+     "id": 17,
+     "start": 59490,
+     "end": 63017,
+     "text": "Yet strange to say there are days even here"
+    },
+    {
+     "id": 18,
+     "start": 63017,
+     "end": 68628,
+     "text": "somewhat dull looking when the mountain seems uncommunicative sending"
+    },
+    {
+     "id": 19,
+     "start": 68628,
+     "end": 72475,
+     "text": "out no appreciable invitation as if not at home"
+    }
+   ]
+  },
+  {
+   "id": "u-human-1/section added",
+   "group": "unseen",
+   "recording": "u-human-1",
+   "what": "section added",
+   "truth": "added",
+   "stops": 24990,
+   "resumes": 40615,
+   "offset": 15625,
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3530,
+     "text": "Shasta rambles and modoc memories"
+    },
+    {
+     "id": 2,
+     "start": 3830,
+     "end": 8336,
+     "text": "Arctic beauty and desolation with their blessings and dangers"
+    },
+    {
+     "id": 3,
+     "start": 8336,
+     "end": 11825,
+     "text": "all may be found here to test the endurance and"
+    },
+    {
+     "id": 4,
+     "start": 11825,
+     "end": 16404,
+     "text": "skill of adventurous climbers but far better than climbing the"
+    },
+    {
+     "id": 5,
+     "start": 16404,
+     "end": 20765,
+     "text": "mountain is going around its warm fertile base enjoying its"
+    },
+    {
+     "id": 6,
+     "start": 20765,
+     "end": 24690,
+     "text": "bounties like a bee circling around a bank of flowers"
+    },
+    {
+     "id": 7,
+     "start": 24990,
+     "end": 27333,
+     "text": "One blanket will be enough to carry"
+    },
+    {
+     "id": 8,
+     "start": 27333,
+     "end": 30066,
+     "text": "or you may forego the pleasure and burden"
+    },
+    {
+     "id": 9,
+     "start": 30066,
+     "end": 33450,
+     "text": "altogether as wood for fires is everywhere abundant"
+    },
+    {
+     "id": 10,
+     "start": 33750,
+     "end": 36300,
+     "text": "Only a little food will be required"
+    },
+    {
+     "id": 11,
+     "start": 36600,
+     "end": 39193,
+     "text": "Thus one saunters on and on in the"
+    },
+    {
+     "id": 12,
+     "start": 39193,
+     "end": 43565,
+     "text": "glorious radiance in utter peace and forgetfulness of time"
+    },
+    {
+     "id": 13,
+     "start": 43865,
+     "end": 47392,
+     "text": "Yet strange to say there are days even here"
+    },
+    {
+     "id": 14,
+     "start": 47392,
+     "end": 53003,
+     "text": "somewhat dull looking when the mountain seems uncommunicative sending"
+    },
+    {
+     "id": 15,
+     "start": 53003,
+     "end": 56850,
+     "text": "out no appreciable invitation as if not at home"
+    }
+   ]
+  },
+  {
+   "id": "u-human-1/captions 9 s late",
+   "group": "unseen",
+   "recording": "u-human-1",
+   "what": "captions 9 s late",
+   "truth": "timing",
+   "stops": 9400,
+   "offset": -9000,
+   "cues": [
+    {
+     "id": 1,
+     "start": 9400,
+     "end": 12530,
+     "text": "Shasta rambles and modoc memories"
+    },
+    {
+     "id": 2,
+     "start": 12830,
+     "end": 17336,
+     "text": "Arctic beauty and desolation with their blessings and dangers"
+    },
+    {
+     "id": 3,
+     "start": 17336,
+     "end": 20825,
+     "text": "all may be found here to test the endurance and"
+    },
+    {
+     "id": 4,
+     "start": 20825,
+     "end": 25404,
+     "text": "skill of adventurous climbers but far better than climbing the"
+    },
+    {
+     "id": 5,
+     "start": 25404,
+     "end": 29765,
+     "text": "mountain is going around its warm fertile base enjoying its"
+    },
+    {
+     "id": 6,
+     "start": 29765,
+     "end": 33690,
+     "text": "bounties like a bee circling around a bank of flowers"
+    },
+    {
+     "id": 7,
+     "start": 33990,
+     "end": 37539,
+     "text": "Perhaps the profession of doing good may be full"
+    },
+    {
+     "id": 8,
+     "start": 37539,
+     "end": 41160,
+     "text": "but every body should be kind at least to himself"
+    },
+    {
+     "id": 9,
+     "start": 41460,
+     "end": 46130,
+     "text": "Go quietly alone no harm will befall you"
+    },
+    {
+     "id": 10,
+     "start": 46430,
+     "end": 49315,
+     "text": "But it is far better to go afoot"
+    },
+    {
+     "id": 11,
+     "start": 49615,
+     "end": 51958,
+     "text": "One blanket will be enough to carry"
+    },
+    {
+     "id": 12,
+     "start": 51958,
+     "end": 54691,
+     "text": "or you may forego the pleasure and burden"
+    },
+    {
+     "id": 13,
+     "start": 54691,
+     "end": 58075,
+     "text": "altogether as wood for fires is everywhere abundant"
+    },
+    {
+     "id": 14,
+     "start": 58375,
+     "end": 60925,
+     "text": "Only a little food will be required"
+    },
+    {
+     "id": 15,
+     "start": 61225,
+     "end": 63818,
+     "text": "Thus one saunters on and on in the"
+    },
+    {
+     "id": 16,
+     "start": 63818,
+     "end": 68190,
+     "text": "glorious radiance in utter peace and forgetfulness of time"
+    },
+    {
+     "id": 17,
+     "start": 68490,
+     "end": 72017,
+     "text": "Yet strange to say there are days even here"
+    },
+    {
+     "id": 18,
+     "start": 72017,
+     "end": 77628,
+     "text": "somewhat dull looking when the mountain seems uncommunicative sending"
+    },
+    {
+     "id": 19,
+     "start": 77628,
+     "end": 81475,
+     "text": "out no appreciable invitation as if not at home"
+    }
+   ]
+  },
+  {
+   "id": "u-human-2/own captions",
+   "group": "unseen",
+   "recording": "u-human-2",
+   "what": "own captions",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3478,
+     "text": "Fuchs brought up a sack of potatoes and a"
+    },
+    {
+     "id": 2,
+     "start": 3478,
+     "end": 7802,
+     "text": "piece of cured pork from the cellar and grandmother packed"
+    },
+    {
+     "id": 3,
+     "start": 7802,
+     "end": 11612,
+     "text": "some loaves of saturday's bread a jar of butter and"
+    },
+    {
+     "id": 4,
+     "start": 11612,
+     "end": 15350,
+     "text": "several pumpkin pies in the straw of the wagon box"
+    },
+    {
+     "id": 5,
+     "start": 15650,
+     "end": 19261,
+     "text": "Occasionally one of the horses would tear off"
+    },
+    {
+     "id": 6,
+     "start": 19261,
+     "end": 22716,
+     "text": "with his teeth a plant full of blossoms and"
+    },
+    {
+     "id": 7,
+     "start": 22716,
+     "end": 26720,
+     "text": "walk along munching it the flowers nodding in time"
+    },
+    {
+     "id": 8,
+     "start": 26720,
+     "end": 29860,
+     "text": "to his bites as he ate down toward them"
+    },
+    {
+     "id": 9,
+     "start": 30160,
+     "end": 32358,
+     "text": "It's no better than a badger"
+    },
+    {
+     "id": 10,
+     "start": 32358,
+     "end": 34555,
+     "text": "hole no proper dugout at all"
+    },
+    {
+     "id": 11,
+     "start": 34855,
+     "end": 37350,
+     "text": "Now why is that otto"
+    },
+    {
+     "id": 12,
+     "start": 37650,
+     "end": 40559,
+     "text": "Presently against one of those banks i"
+    },
+    {
+     "id": 13,
+     "start": 40559,
+     "end": 43020,
+     "text": "saw a sort of shed thatched with"
+    },
+    {
+     "id": 14,
+     "start": 43020,
+     "end": 46675,
+     "text": "the same wine colored grass that grew everywhere"
+    },
+    {
+     "id": 15,
+     "start": 46975,
+     "end": 50445,
+     "text": "Very glad very glad she ejaculated"
+    },
+    {
+     "id": 16,
+     "start": 50745,
+     "end": 53435,
+     "text": "You'll get fixed up comfortable after"
+    },
+    {
+     "id": 17,
+     "start": 53435,
+     "end": 56125,
+     "text": "while missus shimerda make good house"
+    },
+    {
+     "id": 18,
+     "start": 56425,
+     "end": 59463,
+     "text": "My grandmother always spoke in a very loud"
+    },
+    {
+     "id": 19,
+     "start": 59463,
+     "end": 62290,
+     "text": "tone to foreigners as if they were deaf"
+    }
+   ]
+  },
+  {
+   "id": "u-human-2/section removed",
+   "group": "unseen",
+   "recording": "u-human-2",
+   "what": "section removed",
+   "truth": "removed",
+   "stops": 22716,
+   "resumes": 22716,
+   "offset": -14680,
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3478,
+     "text": "Fuchs brought up a sack of potatoes and a"
+    },
+    {
+     "id": 2,
+     "start": 3478,
+     "end": 7802,
+     "text": "piece of cured pork from the cellar and grandmother packed"
+    },
+    {
+     "id": 3,
+     "start": 7802,
+     "end": 11612,
+     "text": "some loaves of saturday's bread a jar of butter and"
+    },
+    {
+     "id": 4,
+     "start": 11612,
+     "end": 15350,
+     "text": "several pumpkin pies in the straw of the wagon box"
+    },
+    {
+     "id": 5,
+     "start": 15650,
+     "end": 19261,
+     "text": "Occasionally one of the horses would tear off"
+    },
+    {
+     "id": 6,
+     "start": 19261,
+     "end": 22716,
+     "text": "with his teeth a plant full of blossoms and"
+    },
+    {
+     "id": 7,
+     "start": 22716,
+     "end": 26136,
+     "text": "She made missus shimerda understand the friendly intention of"
+    },
+    {
+     "id": 8,
+     "start": 26386,
+     "end": 29806,
+     "text": "our visit and the bohemian woman handled the loaves"
+    },
+    {
+     "id": 9,
+     "start": 30056,
+     "end": 33476,
+     "text": "of bread and even smelled them and examined the"
+    },
+    {
+     "id": 10,
+     "start": 33726,
+     "end": 37146,
+     "text": "pies with lively curiosity exclaiming much good much thank"
+    },
+    {
+     "id": 11,
+     "start": 37396,
+     "end": 41400,
+     "text": "walk along munching it the flowers nodding in time"
+    },
+    {
+     "id": 12,
+     "start": 41400,
+     "end": 44540,
+     "text": "to his bites as he ate down toward them"
+    },
+    {
+     "id": 13,
+     "start": 44840,
+     "end": 47038,
+     "text": "It's no better than a badger"
+    },
+    {
+     "id": 14,
+     "start": 47038,
+     "end": 49235,
+     "text": "hole no proper dugout at all"
+    },
+    {
+     "id": 15,
+     "start": 49535,
+     "end": 52030,
+     "text": "Now why is that otto"
+    },
+    {
+     "id": 16,
+     "start": 52330,
+     "end": 55239,
+     "text": "Presently against one of those banks i"
+    },
+    {
+     "id": 17,
+     "start": 55239,
+     "end": 57700,
+     "text": "saw a sort of shed thatched with"
+    },
+    {
+     "id": 18,
+     "start": 57700,
+     "end": 61355,
+     "text": "the same wine colored grass that grew everywhere"
+    },
+    {
+     "id": 19,
+     "start": 61655,
+     "end": 65125,
+     "text": "Very glad very glad she ejaculated"
+    },
+    {
+     "id": 20,
+     "start": 65425,
+     "end": 68115,
+     "text": "You'll get fixed up comfortable after"
+    },
+    {
+     "id": 21,
+     "start": 68115,
+     "end": 70805,
+     "text": "while missus shimerda make good house"
+    },
+    {
+     "id": 22,
+     "start": 71105,
+     "end": 74143,
+     "text": "My grandmother always spoke in a very loud"
+    },
+    {
+     "id": 23,
+     "start": 74143,
+     "end": 76970,
+     "text": "tone to foreigners as if they were deaf"
+    }
+   ]
+  },
+  {
+   "id": "u-human-2/section replaced",
+   "group": "unseen",
+   "recording": "u-human-2",
+   "what": "section replaced",
+   "truth": "replaced",
+   "stops": 32358,
+   "resumes": 43020,
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3478,
+     "text": "Fuchs brought up a sack of potatoes and a"
+    },
+    {
+     "id": 2,
+     "start": 3478,
+     "end": 7802,
+     "text": "piece of cured pork from the cellar and grandmother packed"
+    },
+    {
+     "id": 3,
+     "start": 7802,
+     "end": 11612,
+     "text": "some loaves of saturday's bread a jar of butter and"
+    },
+    {
+     "id": 4,
+     "start": 11612,
+     "end": 15350,
+     "text": "several pumpkin pies in the straw of the wagon box"
+    },
+    {
+     "id": 5,
+     "start": 15650,
+     "end": 19261,
+     "text": "Occasionally one of the horses would tear off"
+    },
+    {
+     "id": 6,
+     "start": 19261,
+     "end": 22716,
+     "text": "with his teeth a plant full of blossoms and"
+    },
+    {
+     "id": 7,
+     "start": 22716,
+     "end": 26720,
+     "text": "walk along munching it the flowers nodding in time"
+    },
+    {
+     "id": 8,
+     "start": 26720,
+     "end": 29860,
+     "text": "to his bites as he ate down toward them"
+    },
+    {
+     "id": 9,
+     "start": 30160,
+     "end": 32358,
+     "text": "It's no better than a badger"
+    },
+    {
+     "id": 10,
+     "start": 32358,
+     "end": 34555,
+     "text": "The family had been living on"
+    },
+    {
+     "id": 11,
+     "start": 34855,
+     "end": 37350,
+     "text": "corncakes and sorghum molasses for three days"
+    },
+    {
+     "id": 12,
+     "start": 37650,
+     "end": 40559,
+     "text": "I remembered what the conductor had said about her eyes"
+    },
+    {
+     "id": 13,
+     "start": 40559,
+     "end": 43020,
+     "text": "Her skin was brown too and in her"
+    },
+    {
+     "id": 14,
+     "start": 43020,
+     "end": 46675,
+     "text": "the same wine colored grass that grew everywhere"
+    },
+    {
+     "id": 15,
+     "start": 46975,
+     "end": 50445,
+     "text": "Very glad very glad she ejaculated"
+    },
+    {
+     "id": 16,
+     "start": 50745,
+     "end": 53435,
+     "text": "You'll get fixed up comfortable after"
+    },
+    {
+     "id": 17,
+     "start": 53435,
+     "end": 56125,
+     "text": "while missus shimerda make good house"
+    },
+    {
+     "id": 18,
+     "start": 56425,
+     "end": 59463,
+     "text": "My grandmother always spoke in a very loud"
+    },
+    {
+     "id": 19,
+     "start": 59463,
+     "end": 62290,
+     "text": "tone to foreigners as if they were deaf"
+    }
+   ]
+  },
+  {
+   "id": "u-human-3/shortened captions",
+   "group": "unseen",
+   "recording": "u-human-3",
+   "what": "shortened captions",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3734,
+     "text": "Peter told his to shimerda he was"
+    },
+    {
+     "id": 2,
+     "start": 3734,
+     "end": 6401,
+     "text": "unable to meet a note which fell due on"
+    },
+    {
+     "id": 3,
+     "start": 6401,
+     "end": 9535,
+     "text": "the of november had to pay exorbitant"
+    },
+    {
+     "id": 4,
+     "start": 9535,
+     "end": 12469,
+     "text": "bonus on renewing and to give a mortgage"
+    },
+    {
+     "id": 5,
+     "start": 12469,
+     "end": 15470,
+     "text": "on his pigs and horses and his milk cow"
+    },
+    {
+     "id": 6,
+     "start": 15770,
+     "end": 17698,
+     "text": "could no very"
+    },
+    {
+     "id": 7,
+     "start": 17698,
+     "end": 20185,
+     "text": "account of with cutter"
+    },
+    {
+     "id": 8,
+     "start": 20485,
+     "end": 22539,
+     "text": "She asked peter wait a moment and"
+    },
+    {
+     "id": 9,
+     "start": 22539,
+     "end": 24760,
+     "text": "came back from the kitchen she"
+    },
+    {
+     "id": 10,
+     "start": 24760,
+     "end": 27480,
+     "text": "brought bag sandwiches and for us"
+    },
+    {
+     "id": 11,
+     "start": 27780,
+     "end": 30475,
+     "text": "We lay still did not talk"
+    },
+    {
+     "id": 12,
+     "start": 30775,
+     "end": 32832,
+     "text": "The on the"
+    },
+    {
+     "id": 13,
+     "start": 32832,
+     "end": 34992,
+     "text": "much the color the that we"
+    },
+    {
+     "id": 14,
+     "start": 34992,
+     "end": 36740,
+     "text": "see it as we came up the draw"
+    },
+    {
+     "id": 15,
+     "start": 37040,
+     "end": 40409,
+     "text": "They made me think of defeated retreating"
+    },
+    {
+     "id": 16,
+     "start": 40409,
+     "end": 43435,
+     "text": "or of ghosts who were trying desperately to"
+    },
+    {
+     "id": 17,
+     "start": 43435,
+     "end": 46460,
+     "text": "in for shelter and then went moaning"
+    },
+    {
+     "id": 18,
+     "start": 46760,
+     "end": 48216,
+     "text": "I could not take my eyes"
+    },
+    {
+     "id": 19,
+     "start": 48216,
+     "end": 49555,
+     "text": "the man in the bed"
+    },
+    {
+     "id": 20,
+     "start": 49855,
+     "end": 52955,
+     "text": "The smell of went through the room"
+    },
+    {
+     "id": 21,
+     "start": 53255,
+     "end": 55317,
+     "text": "It seemed to me that he"
+    },
+    {
+     "id": 22,
+     "start": 55317,
+     "end": 57505,
+     "text": "him for being so simple and docile"
+    },
+    {
+     "id": 23,
+     "start": 57805,
+     "end": 60680,
+     "text": "The and shook his fist"
+    },
+    {
+     "id": 24,
+     "start": 60980,
+     "end": 63890,
+     "text": "He seemed to cursing people had wronged him"
+    },
+    {
+     "id": 25,
+     "start": 64190,
+     "end": 67112,
+     "text": "it was with red spots i"
+    },
+    {
+     "id": 26,
+     "start": 67112,
+     "end": 69910,
+     "text": "i seen any so"
+    },
+    {
+     "id": 27,
+     "start": 70210,
+     "end": 72190,
+     "text": "He"
+    },
+    {
+     "id": 28,
+     "start": 72190,
+     "end": 74235,
+     "text": "like a croup"
+    },
+    {
+     "id": 29,
+     "start": 74535,
+     "end": 76900,
+     "text": "Antonia's father one of"
+    },
+    {
+     "id": 30,
+     "start": 76900,
+     "end": 79515,
+     "text": "bony rubbed it"
+    },
+    {
+     "id": 31,
+     "start": 79815,
+     "end": 81644,
+     "text": "From bench could"
+    },
+    {
+     "id": 32,
+     "start": 81644,
+     "end": 83735,
+     "text": "what a hollow his was"
+    },
+    {
+     "id": 33,
+     "start": 84035,
+     "end": 86820,
+     "text": "Gradually relief all of us"
+    },
+    {
+     "id": 34,
+     "start": 87120,
+     "end": 90385,
+     "text": "Without a word got lit lantern"
+    },
+    {
+     "id": 35,
+     "start": 90685,
+     "end": 92695,
+     "text": "Mister shimerda went with him"
+    },
+    {
+     "id": 36,
+     "start": 92995,
+     "end": 95849,
+     "text": "After at the church the party"
+    },
+    {
+     "id": 37,
+     "start": 95849,
+     "end": 98585,
+     "text": "given the parents the bride"
+    },
+    {
+     "id": 38,
+     "start": 98885,
+     "end": 100845,
+     "text": "The were"
+    },
+    {
+     "id": 39,
+     "start": 100845,
+     "end": 103655,
+     "text": "and echoed with quickening repetitions"
+    }
+   ]
+  },
+  {
+   "id": "u-human-3/captions of another recording",
+   "group": "unseen",
+   "recording": "u-human-3",
+   "what": "captions of another recording",
+   "truth": "different",
+   "stops": 0,
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3530,
+     "text": "Shasta rambles and modoc memories"
+    },
+    {
+     "id": 2,
+     "start": 3830,
+     "end": 8336,
+     "text": "Arctic beauty and desolation with their blessings and dangers"
+    },
+    {
+     "id": 3,
+     "start": 8336,
+     "end": 11825,
+     "text": "all may be found here to test the endurance and"
+    },
+    {
+     "id": 4,
+     "start": 11825,
+     "end": 16404,
+     "text": "skill of adventurous climbers but far better than climbing the"
+    },
+    {
+     "id": 5,
+     "start": 16404,
+     "end": 20765,
+     "text": "mountain is going around its warm fertile base enjoying its"
+    },
+    {
+     "id": 6,
+     "start": 20765,
+     "end": 24690,
+     "text": "bounties like a bee circling around a bank of flowers"
+    },
+    {
+     "id": 7,
+     "start": 24990,
+     "end": 28539,
+     "text": "Perhaps the profession of doing good may be full"
+    },
+    {
+     "id": 8,
+     "start": 28539,
+     "end": 32160,
+     "text": "but every body should be kind at least to himself"
+    },
+    {
+     "id": 9,
+     "start": 32460,
+     "end": 37130,
+     "text": "Go quietly alone no harm will befall you"
+    },
+    {
+     "id": 10,
+     "start": 37430,
+     "end": 40315,
+     "text": "But it is far better to go afoot"
+    },
+    {
+     "id": 11,
+     "start": 40615,
+     "end": 42958,
+     "text": "One blanket will be enough to carry"
+    },
+    {
+     "id": 12,
+     "start": 42958,
+     "end": 45691,
+     "text": "or you may forego the pleasure and burden"
+    },
+    {
+     "id": 13,
+     "start": 45691,
+     "end": 49075,
+     "text": "altogether as wood for fires is everywhere abundant"
+    },
+    {
+     "id": 14,
+     "start": 49375,
+     "end": 51925,
+     "text": "Only a little food will be required"
+    },
+    {
+     "id": 15,
+     "start": 52225,
+     "end": 54818,
+     "text": "Thus one saunters on and on in the"
+    },
+    {
+     "id": 16,
+     "start": 54818,
+     "end": 59190,
+     "text": "glorious radiance in utter peace and forgetfulness of time"
+    },
+    {
+     "id": 17,
+     "start": 59490,
+     "end": 63017,
+     "text": "Yet strange to say there are days even here"
+    },
+    {
+     "id": 18,
+     "start": 63017,
+     "end": 68628,
+     "text": "somewhat dull looking when the mountain seems uncommunicative sending"
+    },
+    {
+     "id": 19,
+     "start": 68628,
+     "end": 72475,
+     "text": "out no appreciable invitation as if not at home"
+    }
+   ]
+  },
+  {
+   "id": "u-human-3/wrong frame rate, x0.9590",
+   "group": "unseen",
+   "recording": "u-human-3",
+   "what": "wrong frame rate, x0.9590",
+   "truth": "timing",
+   "offset": 4131,
+   "cues": [
+    {
+     "id": 1,
+     "start": 384,
+     "end": 3581,
+     "text": "Peter told his troubles to mister shimerda he was"
+    },
+    {
+     "id": 2,
+     "start": 3581,
+     "end": 6139,
+     "text": "unable to meet a note which fell due on"
+    },
+    {
+     "id": 3,
+     "start": 6139,
+     "end": 9144,
+     "text": "the first of november had to pay an exorbitant"
+    },
+    {
+     "id": 4,
+     "start": 9144,
+     "end": 11958,
+     "text": "bonus on renewing it and to give a mortgage"
+    },
+    {
+     "id": 5,
+     "start": 11958,
+     "end": 14836,
+     "text": "on his pigs and horses and even his milk cow"
+    },
+    {
+     "id": 6,
+     "start": 15124,
+     "end": 16973,
+     "text": "Peter could give no very clear"
+    },
+    {
+     "id": 7,
+     "start": 16973,
+     "end": 19358,
+     "text": "account of his transactions with cutter"
+    },
+    {
+     "id": 8,
+     "start": 19646,
+     "end": 21616,
+     "text": "She asked peter to wait a moment and"
+    },
+    {
+     "id": 9,
+     "start": 21616,
+     "end": 23746,
+     "text": "when she came back from the kitchen she"
+    },
+    {
+     "id": 10,
+     "start": 23746,
+     "end": 26354,
+     "text": "brought a bag of sandwiches and doughnuts for us"
+    },
+    {
+     "id": 11,
+     "start": 26642,
+     "end": 29227,
+     "text": "We lay still and did not talk"
+    },
+    {
+     "id": 12,
+     "start": 29514,
+     "end": 31487,
+     "text": "The little house on the hillside was so"
+    },
+    {
+     "id": 13,
+     "start": 31487,
+     "end": 33559,
+     "text": "much the color of the night that we could"
+    },
+    {
+     "id": 14,
+     "start": 33559,
+     "end": 35235,
+     "text": "not see it as we came up the draw"
+    },
+    {
+     "id": 15,
+     "start": 35523,
+     "end": 38754,
+     "text": "They made me think of defeated armies retreating"
+    },
+    {
+     "id": 16,
+     "start": 38754,
+     "end": 41656,
+     "text": "or of ghosts who were trying desperately to"
+    },
+    {
+     "id": 17,
+     "start": 41656,
+     "end": 44557,
+     "text": "get in for shelter and then went moaning on"
+    },
+    {
+     "id": 18,
+     "start": 44845,
+     "end": 46241,
+     "text": "I could not take my eyes"
+    },
+    {
+     "id": 19,
+     "start": 46241,
+     "end": 47525,
+     "text": "off the man in the bed"
+    },
+    {
+     "id": 20,
+     "start": 47813,
+     "end": 50786,
+     "text": "The sharp smell of spirits went through the room"
+    },
+    {
+     "id": 21,
+     "start": 51074,
+     "end": 53051,
+     "text": "It seemed to me that he despised"
+    },
+    {
+     "id": 22,
+     "start": 53051,
+     "end": 55150,
+     "text": "him for being so simple and docile"
+    },
+    {
+     "id": 23,
+     "start": 55437,
+     "end": 58195,
+     "text": "The sick man raged and shook his fist"
+    },
+    {
+     "id": 24,
+     "start": 58482,
+     "end": 61273,
+     "text": "He seemed to be cursing people who had wronged him"
+    },
+    {
+     "id": 25,
+     "start": 61561,
+     "end": 64363,
+     "text": "Quickly it was covered with bright red spots i"
+    },
+    {
+     "id": 26,
+     "start": 64363,
+     "end": 67046,
+     "text": "thought i had never seen any blood so bright"
+    },
+    {
+     "id": 27,
+     "start": 67334,
+     "end": 69233,
+     "text": "He lay patiently fighting for"
+    },
+    {
+     "id": 28,
+     "start": 69233,
+     "end": 71194,
+     "text": "breath like a child with croup"
+    },
+    {
+     "id": 29,
+     "start": 71482,
+     "end": 73750,
+     "text": "Antonia's father uncovered one of his"
+    },
+    {
+     "id": 30,
+     "start": 73750,
+     "end": 76258,
+     "text": "long bony legs and rubbed it rhythmically"
+    },
+    {
+     "id": 31,
+     "start": 76546,
+     "end": 78300,
+     "text": "From our bench we could see"
+    },
+    {
+     "id": 32,
+     "start": 78300,
+     "end": 80305,
+     "text": "what a hollow case his body was"
+    },
+    {
+     "id": 33,
+     "start": 80593,
+     "end": 83264,
+     "text": "Gradually relief came to all of us"
+    },
+    {
+     "id": 34,
+     "start": 83552,
+     "end": 86683,
+     "text": "Without a word peter got up and lit his lantern"
+    },
+    {
+     "id": 35,
+     "start": 86971,
+     "end": 88898,
+     "text": "Mister shimerda went with him"
+    },
+    {
+     "id": 36,
+     "start": 89186,
+     "end": 91923,
+     "text": "After the ceremony at the church the party went"
+    },
+    {
+     "id": 37,
+     "start": 91923,
+     "end": 94547,
+     "text": "to a dinner given by the parents of the bride"
+    },
+    {
+     "id": 38,
+     "start": 94835,
+     "end": 96714,
+     "text": "The first howls were taken up"
+    },
+    {
+     "id": 39,
+     "start": 96714,
+     "end": 99409,
+     "text": "and echoed and with quickening repetitions"
+    }
+   ]
+  },
+  {
+   "id": "u-synthetic-1/own captions",
+   "group": "unseen",
+   "recording": "u-synthetic-1",
+   "what": "own captions",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 7000,
+     "end": 10360,
+     "text": "Our bees arrived in a wooden box on Tuesday."
+    },
+    {
+     "id": 2,
+     "start": 11160,
+     "end": 14425,
+     "text": "Nobody had warned the postman about the humming."
+    },
+    {
+     "id": 3,
+     "start": 15225,
+     "end": 18455,
+     "text": "We set the hive behind the old apple trees."
+    },
+    {
+     "id": 4,
+     "start": 19255,
+     "end": 22340,
+     "text": "For a week they only circled and complained."
+    },
+    {
+     "id": 5,
+     "start": 23140,
+     "end": 26365,
+     "text": "Then the clover opened and everything changed."
+    },
+    {
+     "id": 6,
+     "start": 27165,
+     "end": 30060,
+     "text": "The first jar tasted faintly of mint."
+    },
+    {
+     "id": 7,
+     "start": 30860,
+     "end": 34830,
+     "text": "My sister painted labels with tiny yellow stripes."
+    },
+    {
+     "id": 8,
+     "start": 35630,
+     "end": 38455,
+     "text": "We sold forty jars at the village hall."
+    },
+    {
+     "id": 9,
+     "start": 39255,
+     "end": 42235,
+     "text": "A chef from Bristol bought the last dozen."
+    },
+    {
+     "id": 10,
+     "start": 43035,
+     "end": 45580,
+     "text": "In autumn we wrapped the hive in wool."
+    },
+    {
+     "id": 11,
+     "start": 46380,
+     "end": 49780,
+     "text": "The queen survived a frost that cracked the pond."
+    },
+    {
+     "id": 12,
+     "start": 50580,
+     "end": 53535,
+     "text": "Next year we are ordering a second box."
+    }
+   ]
+  },
+  {
+   "id": "u-synthetic-1/paraphrased captions",
+   "group": "unseen",
+   "recording": "u-synthetic-1",
+   "what": "paraphrased captions",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 7000,
+     "end": 10360,
+     "text": "The bees came on Tuesday in a wooden box."
+    },
+    {
+     "id": 2,
+     "start": 11160,
+     "end": 14425,
+     "text": "The postman hadn't been told about the noise."
+    },
+    {
+     "id": 3,
+     "start": 15225,
+     "end": 18455,
+     "text": "The hive went behind the apple trees."
+    },
+    {
+     "id": 4,
+     "start": 19255,
+     "end": 22340,
+     "text": "They just circled around for a week."
+    },
+    {
+     "id": 5,
+     "start": 23140,
+     "end": 26365,
+     "text": "Everything changed once the clover flowered."
+    },
+    {
+     "id": 6,
+     "start": 27165,
+     "end": 30060,
+     "text": "Our first jar had a hint of mint."
+    },
+    {
+     "id": 7,
+     "start": 30860,
+     "end": 34830,
+     "text": "My sister made striped labels."
+    },
+    {
+     "id": 8,
+     "start": 35630,
+     "end": 38455,
+     "text": "We sold 40 jars in the village."
+    },
+    {
+     "id": 9,
+     "start": 39255,
+     "end": 42235,
+     "text": "The last twelve went to a Bristol chef."
+    },
+    {
+     "id": 10,
+     "start": 43035,
+     "end": 45580,
+     "text": "We insulated the hive for the colder months."
+    },
+    {
+     "id": 11,
+     "start": 46380,
+     "end": 49780,
+     "text": "The queen lived through a hard frost."
+    },
+    {
+     "id": 12,
+     "start": 50580,
+     "end": 53535,
+     "text": "We plan to get another box next year."
+    }
+   ]
+  },
+  {
+   "id": "u-synthetic-1/captions 3 s early",
+   "group": "unseen",
+   "recording": "u-synthetic-1",
+   "what": "captions 3 s early",
+   "truth": "timing",
+   "stops": 4000,
+   "offset": 3000,
+   "cues": [
+    {
+     "id": 1,
+     "start": 4000,
+     "end": 7360,
+     "text": "Our bees arrived in a wooden box on Tuesday."
+    },
+    {
+     "id": 2,
+     "start": 8160,
+     "end": 11425,
+     "text": "Nobody had warned the postman about the humming."
+    },
+    {
+     "id": 3,
+     "start": 12225,
+     "end": 15455,
+     "text": "We set the hive behind the old apple trees."
+    },
+    {
+     "id": 4,
+     "start": 16255,
+     "end": 19340,
+     "text": "For a week they only circled and complained."
+    },
+    {
+     "id": 5,
+     "start": 20140,
+     "end": 23365,
+     "text": "Then the clover opened and everything changed."
+    },
+    {
+     "id": 6,
+     "start": 24165,
+     "end": 27060,
+     "text": "The first jar tasted faintly of mint."
+    },
+    {
+     "id": 7,
+     "start": 27860,
+     "end": 31830,
+     "text": "My sister painted labels with tiny yellow stripes."
+    },
+    {
+     "id": 8,
+     "start": 32630,
+     "end": 35455,
+     "text": "We sold forty jars at the village hall."
+    },
+    {
+     "id": 9,
+     "start": 36255,
+     "end": 39235,
+     "text": "A chef from Bristol bought the last dozen."
+    },
+    {
+     "id": 10,
+     "start": 40035,
+     "end": 42580,
+     "text": "In autumn we wrapped the hive in wool."
+    },
+    {
+     "id": 11,
+     "start": 43380,
+     "end": 46780,
+     "text": "The queen survived a frost that cracked the pond."
+    },
+    {
+     "id": 12,
+     "start": 47580,
+     "end": 50535,
+     "text": "Next year we are ordering a second box."
+    }
+   ]
+  },
+  {
+   "id": "u-synthetic-2/captions 1 s early",
+   "group": "unseen",
+   "recording": "u-synthetic-2",
+   "what": "captions 1 s early",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 3290,
+     "end": 6045,
+     "text": "Captain Imani has never once been late."
+    },
+    {
+     "id": 2,
+     "start": 6845,
+     "end": 10075,
+     "text": "She checks the engine, the ropes and the weather radio."
+    },
+    {
+     "id": 3,
+     "start": 10875,
+     "end": 14120,
+     "text": "Tonight a violinist boards with an enormous suitcase."
+    },
+    {
+     "id": 4,
+     "start": 14920,
+     "end": 18020,
+     "text": "Fog rolls across the channel faster than expected."
+    },
+    {
+     "id": 5,
+     "start": 18820,
+     "end": 21920,
+     "text": "Imani slows down and sounds the horn twice."
+    },
+    {
+     "id": 6,
+     "start": 22720,
+     "end": 25670,
+     "text": "A fishing boat answers from somewhere on the left."
+    },
+    {
+     "id": 7,
+     "start": 26470,
+     "end": 29630,
+     "text": "The violinist begins to play so everyone stays calm."
+    },
+    {
+     "id": 8,
+     "start": 30430,
+     "end": 33510,
+     "text": "Two children count the seconds between the echoes."
+    },
+    {
+     "id": 9,
+     "start": 34310,
+     "end": 37030,
+     "text": "The harbour lights appear like a row of candles."
+    },
+    {
+     "id": 10,
+     "start": 37830,
+     "end": 40290,
+     "text": "They dock with ninety seconds to spare."
+    },
+    {
+     "id": 11,
+     "start": 41090,
+     "end": 43305,
+     "text": "The captain asks for one more song."
+    }
+   ]
+  },
+  {
+   "id": "u-synthetic-2/opening added",
+   "group": "unseen",
+   "recording": "u-synthetic-2",
+   "what": "opening added",
+   "truth": "added",
+   "stops": 0,
+   "resumes": 11875,
+   "offset": 11875,
+   "cues": [
+    {
+     "id": 1,
+     "start": 0,
+     "end": 3245,
+     "text": "Tonight a violinist boards with an enormous suitcase."
+    },
+    {
+     "id": 2,
+     "start": 4045,
+     "end": 7145,
+     "text": "Fog rolls across the channel faster than expected."
+    },
+    {
+     "id": 3,
+     "start": 7945,
+     "end": 11045,
+     "text": "Imani slows down and sounds the horn twice."
+    },
+    {
+     "id": 4,
+     "start": 11845,
+     "end": 14795,
+     "text": "A fishing boat answers from somewhere on the left."
+    },
+    {
+     "id": 5,
+     "start": 15595,
+     "end": 18755,
+     "text": "The violinist begins to play so everyone stays calm."
+    },
+    {
+     "id": 6,
+     "start": 19555,
+     "end": 22635,
+     "text": "Two children count the seconds between the echoes."
+    },
+    {
+     "id": 7,
+     "start": 23435,
+     "end": 26155,
+     "text": "The harbour lights appear like a row of candles."
+    },
+    {
+     "id": 8,
+     "start": 26955,
+     "end": 29415,
+     "text": "They dock with ninety seconds to spare."
+    },
+    {
+     "id": 9,
+     "start": 30215,
+     "end": 32430,
+     "text": "The captain asks for one more song."
+    }
+   ]
+  },
+  {
+   "id": "u-synthetic-2/ending removed",
+   "group": "unseen",
+   "recording": "u-synthetic-2",
+   "what": "ending removed",
+   "truth": "removed",
+   "stops": 45405,
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3490,
+     "text": "The last ferry leaves the island at half past seven."
+    },
+    {
+     "id": 2,
+     "start": 4290,
+     "end": 7045,
+     "text": "Captain Imani has never once been late."
+    },
+    {
+     "id": 3,
+     "start": 7845,
+     "end": 11075,
+     "text": "She checks the engine, the ropes and the weather radio."
+    },
+    {
+     "id": 4,
+     "start": 11875,
+     "end": 15120,
+     "text": "Tonight a violinist boards with an enormous suitcase."
+    },
+    {
+     "id": 5,
+     "start": 15920,
+     "end": 19020,
+     "text": "Fog rolls across the channel faster than expected."
+    },
+    {
+     "id": 6,
+     "start": 19820,
+     "end": 22920,
+     "text": "Imani slows down and sounds the horn twice."
+    },
+    {
+     "id": 7,
+     "start": 23720,
+     "end": 26670,
+     "text": "A fishing boat answers from somewhere on the left."
+    },
+    {
+     "id": 8,
+     "start": 27470,
+     "end": 30630,
+     "text": "The violinist begins to play so everyone stays calm."
+    },
+    {
+     "id": 9,
+     "start": 31430,
+     "end": 34510,
+     "text": "Two children count the seconds between the echoes."
+    },
+    {
+     "id": 10,
+     "start": 35310,
+     "end": 38030,
+     "text": "The harbour lights appear like a row of candles."
+    },
+    {
+     "id": 11,
+     "start": 38830,
+     "end": 41290,
+     "text": "They dock with ninety seconds to spare."
+    },
+    {
+     "id": 12,
+     "start": 42090,
+     "end": 44305,
+     "text": "The captain asks for one more song."
+    },
+    {
+     "id": 13,
+     "start": 45405,
+     "end": 48445,
+     "text": "The orchestra rehearsed in a disused swimming pool."
+    },
+    {
+     "id": 14,
+     "start": 48695,
+     "end": 51355,
+     "text": "Trombones echoed off the pale blue tiles."
+    },
+    {
+     "id": 15,
+     "start": 51605,
+     "end": 54265,
+     "text": "A janitor recorded everything on his telephone."
+    },
+    {
+     "id": 16,
+     "start": 54515,
+     "end": 57555,
+     "text": "That recording later won a prize in Vienna."
+    }
+   ]
+  },
+  {
+   "id": "u-synthetic-noisy/own captions, noisy recording",
+   "group": "unseen",
+   "recording": "u-synthetic-noisy",
+   "what": "own captions, noisy recording",
+   "truth": "match",
+   "cues": [
+    {
+     "id": 1,
+     "start": 400,
+     "end": 3225,
+     "text": "The village oven is lit only on Thursdays."
+    },
+    {
+     "id": 2,
+     "start": 4025,
+     "end": 6625,
+     "text": "Families bring dough wrapped in chequered cloth."
+    },
+    {
+     "id": 3,
+     "start": 7425,
+     "end": 10210,
+     "text": "Each loaf is marked with a different pattern."
+    },
+    {
+     "id": 4,
+     "start": 11010,
+     "end": 13660,
+     "text": "Old Mister Farrow carves a small fish."
+    },
+    {
+     "id": 5,
+     "start": 14460,
+     "end": 18040,
+     "text": "Smoke drifts over the school and distracts the pupils."
+    },
+    {
+     "id": 6,
+     "start": 18840,
+     "end": 21460,
+     "text": "The baker counts the loaves with a chalk line."
+    },
+    {
+     "id": 7,
+     "start": 22260,
+     "end": 25355,
+     "text": "Nothing is ever stolen and nothing is ever wasted."
+    },
+    {
+     "id": 8,
+     "start": 26155,
+     "end": 28560,
+     "text": "Crumbs go to the geese beside the mill."
+    }
+   ]
+  },
+  {
+   "id": "u-music/captions over music, no speech",
+   "group": "unseen",
+   "recording": "u-music",
+   "what": "captions over music, no speech",
+   "truth": "unknowable",
+   "cues": [
+    {
+     "id": 1,
+     "start": 7000,
+     "end": 10360,
+     "text": "Our bees arrived in a wooden box on Tuesday."
+    },
+    {
+     "id": 2,
+     "start": 11160,
+     "end": 14425,
+     "text": "Nobody had warned the postman about the humming."
+    },
+    {
+     "id": 3,
+     "start": 15225,
+     "end": 18455,
+     "text": "We set the hive behind the old apple trees."
+    }
+   ]
+  }
+ ]
+}

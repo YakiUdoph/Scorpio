@@ -1,0 +1,36 @@
+{
+  "name": "scorpio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p convex",
+    "test": "vitest run",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:live": "node scripts/e2e.mjs --live",
+    "labelled": "node scripts/labelled/run.mjs"
+  },
+  "dependencies": {
+    "@convex-dev/rate-limiter": "0.5.0",
+    "convex": "1.52.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "5.0.0",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "convex-test": "0.0.76",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

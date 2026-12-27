@@ -1,0 +1,321 @@
+{
+ "recogniser": "local faster-whisper base.en, not AssemblyAI",
+ "at": "2026-12-24T19:49:41.375Z",
+ "comparerSha256": "dabfad831092fd6424579de92077135acf5379e1e21a7b32a1eb730dcb95dc02",
+ "summary": {
+  "all": {
+   "passed": 6,
+   "caught": 9,
+   "unsure": 1,
+   "asked to listen": 1
+  },
+  "human": {
+   "passed": 3,
+   "caught": 6
+  },
+  "synthetic": {
+   "passed": 3,
+   "caught": 3,
+   "unsure": 1
+  },
+  "tuning": {},
+  "unseen": {
+   "passed": 6,
+   "caught": 9,
+   "unsure": 1,
+   "asked to listen": 1
+  }
+ },
+ "pairs": [
+  {
+   "pair": "u-human-1/own captions",
+   "speech": "human",
+   "group": "unseen",
+   "truth": "match",
+   "outcome": "passed",
+   "found": [],
+   "expected": {}
+  },
+  {
+   "pair": "u-human-1/section added",
+   "speech": "human",
+   "group": "unseen",
+   "truth": "added",
+   "outcome": "caught",
+   "cause": true,
+   "extraFindings": 0,
+   "stops": true,
+   "resumes": true,
+   "offset": true,
+   "found": [
+    {
+     "cause": "added",
+     "start": 24990,
+     "resumes": 40600,
+     "offset": 15179
+    }
+   ],
+   "expected": {
+    "stops": 24990,
+    "resumes": 40615,
+    "offset": 15625
+   }
+  },
+  {
+   "pair": "u-human-1/captions 9 s late",
+   "speech": "human",
+   "group": "unseen",
+   "truth": "timing",
+   "outcome": "caught",
+   "cause": true,
+   "extraFindings": 0,
+   "stops": true,
+   "resumes": true,
+   "offset": true,
+   "found": [
+    {
+     "cause": "timing",
+     "start": 9400,
+     "offset": -9318
+    }
+   ],
+   "expected": {
+    "stops": 9400,
+    "offset": -9000
+   }
+  },
+  {
+   "pair": "u-human-2/own captions",
+   "speech": "human",
+   "group": "unseen",
+   "truth": "match",
+   "outcome": "passed",
+   "found": [],
+   "expected": {}
+  },
+  {
+   "pair": "u-human-2/section removed",
+   "speech": "human",
+   "group": "unseen",
+   "truth": "removed",
+   "outcome": "caught",
+   "cause": true,
+   "extraFindings": 0,
+   "stops": true,
+   "resumes": true,
+   "offset": true,
+   "found": [
+    {
+     "cause": "removed",
+     "start": 22716,
+     "resumes": 23300,
+     "offset": -14693
+    }
+   ],
+   "expected": {
+    "stops": 22716,
+    "resumes": 22716,
+    "offset": -14680
+   }
+  },
+  {
+   "pair": "u-human-2/section replaced",
+   "speech": "human",
+   "group": "unseen",
+   "truth": "replaced",
+   "outcome": "caught",
+   "cause": true,
+   "extraFindings": 0,
+   "stops": true,
+   "resumes": true,
+   "offset": true,
+   "found": [
+    {
+     "cause": "replaced",
+     "start": 32358,
+     "resumes": 43640
+    }
+   ],
+   "expected": {
+    "stops": 32358,
+    "resumes": 43020
+   }
+  },
+  {
+   "pair": "u-human-3/shortened captions",
+   "speech": "human",
+   "group": "unseen",
+   "truth": "match",
+   "outcome": "passed",
+   "found": [],
+   "expected": {}
+  },
+  {
+   "pair": "u-human-3/captions of another recording",
+   "speech": "human",
+   "group": "unseen",
+   "truth": "different",
+   "outcome": "caught",
+   "cause": true,
+   "extraFindings": 0,
+   "stops": true,
+   "resumes": true,
+   "offset": true,
+   "found": [
+    {
+     "cause": "different",
+     "start": 400
+    }
+   ],
+   "expected": {
+    "stops": 0
+   }
+  },
+  {
+   "pair": "u-human-3/wrong frame rate, x0.9590",
+   "speech": "human",
+   "group": "unseen",
+   "truth": "timing",
+   "outcome": "caught",
+   "cause": true,
+   "extraFindings": 0,
+   "stops": true,
+   "resumes": true,
+   "offset": true,
+   "found": [
+    {
+     "cause": "timing",
+     "start": 44845,
+     "offset": 3690
+    }
+   ],
+   "expected": {
+    "offset": 4131
+   }
+  },
+  {
+   "pair": "u-synthetic-1/own captions",
+   "speech": "synthetic",
+   "group": "unseen",
+   "truth": "match",
+   "outcome": "passed",
+   "found": [],
+   "expected": {}
+  },
+  {
+   "pair": "u-synthetic-1/paraphrased captions",
+   "speech": "synthetic",
+   "group": "unseen",
+   "truth": "match",
+   "outcome": "passed",
+   "found": [],
+   "expected": {}
+  },
+  {
+   "pair": "u-synthetic-1/captions 3 s early",
+   "speech": "synthetic",
+   "group": "unseen",
+   "truth": "timing",
+   "outcome": "caught",
+   "cause": true,
+   "extraFindings": 0,
+   "stops": true,
+   "resumes": true,
+   "offset": true,
+   "found": [
+    {
+     "cause": "timing",
+     "start": 4000,
+     "offset": 2773
+    }
+   ],
+   "expected": {
+    "stops": 4000,
+    "offset": 3000
+   }
+  },
+  {
+   "pair": "u-synthetic-2/captions 1 s early",
+   "speech": "synthetic",
+   "group": "unseen",
+   "truth": "match",
+   "outcome": "passed",
+   "found": [],
+   "expected": {}
+  },
+  {
+   "pair": "u-synthetic-2/opening added",
+   "speech": "synthetic",
+   "group": "unseen",
+   "truth": "added",
+   "outcome": "caught",
+   "cause": true,
+   "extraFindings": 0,
+   "stops": true,
+   "resumes": true,
+   "offset": true,
+   "found": [
+    {
+     "cause": "added",
+     "start": 0,
+     "resumes": 11740,
+     "offset": 11780
+    }
+   ],
+   "expected": {
+    "stops": 0,
+    "resumes": 11875,
+    "offset": 11875
+   }
+  },
+  {
+   "pair": "u-synthetic-2/ending removed",
+   "speech": "synthetic",
+   "group": "unseen",
+   "truth": "removed",
+   "outcome": "caught",
+   "cause": true,
+   "extraFindings": 0,
+   "stops": true,
+   "resumes": true,
+   "offset": true,
+   "found": [
+    {
+     "cause": "removed",
+     "start": 45405
+    }
+   ],
+   "expected": {
+    "stops": 45405
+   }
+  },
+  {
+   "pair": "u-synthetic-noisy/own captions, noisy recording",
+   "speech": "synthetic",
+   "group": "unseen",
+   "truth": "match",
+   "outcome": "unsure",
+   "found": [
+    {
+     "cause": "listen",
+     "start": 26155
+    }
+   ],
+   "expected": {}
+  },
+  {
+   "pair": "u-music/captions over music, no speech",
+   "speech": "none",
+   "group": "unseen",
+   "truth": "unknowable",
+   "outcome": "asked to listen",
+   "found": [
+    {
+     "cause": "listen",
+     "start": 7000
+    }
+   ],
+   "expected": {}
+  }
+ ]
+}

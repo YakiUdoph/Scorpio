@@ -1,0 +1,16 @@
+private/
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+test-results/
+playwright-report/
+*.log
+.convex/
+.e2e/
+next-env.d.ts
+*.tsbuildinfo
+evidence/raw/
+__pycache__/
+.vercel/

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,770
+The crew met at the station before sunrise.
+
+2
+00:00:03,770 --> 00:00:06,530
+They counted the boxes on the platform.
+
+3
+00:00:07,530 --> 00:00:09,980
+The green truck arrived at the north gate.
+
+4
+00:00:10,980 --> 00:00:13,655
+Inside were six crates of yellow paint.
